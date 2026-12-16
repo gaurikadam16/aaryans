@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/docs/Green_Hydrogen.pdf",
+      "destination": "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/doc/Green_Hydrogen.pdf"
+    },
+    {
+      "source": "/docs/Solar.pdf",
+      "destination": "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/doc/Solar.pdf"
+    },
+    {
+      "source": "/docs/Aaryans_Brochure.pdf",
+      "destination": "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/doc/Aaryans_Brochure.pdf"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
