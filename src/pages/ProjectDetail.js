@@ -17,7 +17,6 @@ const cleanKey = (str = '') => {
 };
 
 // Target project keys that need the modal
-// Target project keys that need the modal
 const COMING_SOON_KEYS = [
   // Initial keys
   'aaryansfabbriefcase',
@@ -56,7 +55,7 @@ const COMING_SOON_KEYS = [
   // Aerospace
   'agriculturedrone',
   'surveillancedrone',
-  'artificialintelligence-drone',
+  'artificialintelligencedrone',
   'minidrone',
   'vtol2meter',
   'vtol4meter',
@@ -110,25 +109,21 @@ const COMING_SOON_KEYS = [
   'intravenousfluids',
 
   // Manufacturing Sector
-  'cellphone',
-  'dronemfg',
-  'electrolyzersforhydrogen-fuel',
+ ,
 
   // Industry Sector
-  'chemicalindustries',
+ 
 
   // Mining Sector
-  'cryptomining',
-
   // Power Generation
   'cnggeneration',
 
   // Services Sector
-  'seaandriveraviation',
+ 
 
   // Tech & Innovation
-  'spaceservices',
-  'waveenergygeneration',
+  
+  
 ];
 
 const ProjectDetail = () => {
@@ -139,6 +134,7 @@ const ProjectDetail = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [protectedVideoUrl, setProtectedVideoUrl] = useState('');
   const [showComingSoonModal, setShowComingSoonModal] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -203,6 +199,25 @@ const ProjectDetail = () => {
     }
   }, [projectId]);
 
+  // Highlight the current section in the sticky section bar
+  useEffect(() => {
+    if (!data || typeof IntersectionObserver === 'undefined') return undefined;
+    const ids = ['pj-overview', 'pj-video', 'pj-different', 'pj-future'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [data]);
+
   const handleTogglePlay = () => {
     if (videoRef.current) {
       if (isPlaying) {
@@ -223,6 +238,12 @@ const ProjectDetail = () => {
     navigate(-1);
   };
 
+  const scrollToSection = (id) => (e) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   if (!data) {
     return (
       <div className="pd-v4-notfound">
@@ -239,12 +260,20 @@ const ProjectDetail = () => {
     data.introCards ||
     (data.introPoints ? data.introPoints.map((pt) => ({ text: pt })) : []);
 
-  // Points 01 and 02 stay on the left; Point 03 goes under the image on the right
-  const leftCards = data.introImage ? highlightsList.slice(0, 2) : highlightsList;
-  const rightCard = data.introImage && highlightsList.length >= 3 ? highlightsList[2] : null;
+  const hasIntro = Boolean(data.introText || highlightsList.length > 0);
+  const hasVideo = Boolean(data.video || data.description);
+  const hasDifferent = Boolean(data.differentText && data.differentText.length > 0);
+  const hasFuture = Boolean(data.futureProspects && data.futureProspects.length > 0);
+
+  const sectionLinks = [
+    hasIntro && { id: 'pj-overview', label: 'Overview' },
+    hasVideo && { id: 'pj-video', label: data.video ? 'Video' : 'Solutions' },
+    hasDifferent && { id: 'pj-different', label: data.differentTitle || 'Why we are different?' },
+    hasFuture && { id: 'pj-future', label: data.futureTitle || 'FUTURE PROSPECTS' },
+  ].filter(Boolean);
 
   return (
-    <div className="pd-v4-wrapper">
+    <div className="pj-wrapper">
       {/* --- COMING SOON MODAL POPUP --- */}
       {showComingSoonModal && (
         <div className="cs-modal-overlay">
@@ -264,119 +293,115 @@ const ProjectDetail = () => {
         </div>
       )}
 
-      {/* 1. Hero Section */}
-      <section
-        className="pd-v4-hero"
-        style={{
-          backgroundImage: `url(${
-            process.env.PUBLIC_URL + (data.image || '/images/default-hero.jpg')
-          })`,
-        }}
-      >
-        <div className="pd-v4-overlay"></div>
-        <div className="pd-v4-hero-content">
-          {data.tag && <span className="pd-v4-tag">{data.tag}</span>}
-          <h1 className="pd-v4-title">{data.title}</h1>
-          <div className="pd-v4-subtitle-row">
-            <div className="pd-v4-line"></div>
-            <h2>{data.subtitle}</h2>
-            <div className="pd-v4-line"></div>
+      {/* 1. HERO: text panel + framed photo */}
+      <section className="pj-hero">
+        <div className="pj-hero-inner">
+          <div className="pj-hero-text">
+            {data.tag && <span className="pj-eyebrow">{data.tag}</span>}
+            <h1 className="pj-hero-title">{data.title}</h1>
+            <div className="pj-hero-sub">
+              <span className="pj-hero-rule"></span>
+              <h2>{data.subtitle}</h2>
+            </div>
+          </div>
+
+          <div className="pj-hero-media">
+            <div className="pj-hero-frame"></div>
+            <div
+              className="pj-hero-photo"
+              style={{
+                backgroundImage: `url(${
+                  process.env.PUBLIC_URL + (data.image || '/images/default-hero.jpg')
+                })`,
+              }}
+              role="img"
+              aria-label={data.title}
+            ></div>
+            <div className="pj-hero-caption">Aaryans Global Projects</div>
           </div>
         </div>
       </section>
 
-      {/* 2. Intro Section: Points 01 & 02 on Left, Point 03 directly under Image on Right */}
-      {(data.introText || highlightsList.length > 0) && (
-        <section className="pd-v5-intro-wrap pd-v6-luxury-intro">
-          <div className="pd-v6-bg-glow"></div>
-          <div className="pd-v5-container">
-            <div className="pd-v6-header-eyebrow">
-              <span className="pd-v6-pill-tag">
-                <span className="pd-v6-dot"></span>
-                {data.tag || 'Enterprise Initiative'}
-              </span>
-              <span className="pd-v6-meta-track">Aaryans Global Projects</span>
-            </div>
+      {/* 2. Sticky section bar */}
+      {sectionLinks.length > 1 && (
+        <nav className="pj-subnav" aria-label="Page sections">
+          <div className="pj-container pj-subnav-inner">
+            {sectionLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className={`pj-subnav-link ${activeSection === link.id ? 'is-active' : ''}`}
+                onClick={scrollToSection(link.id)}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
-            <div className="pd-v6-intro-grid">
-              {/* Left Column: Heading + Lead Quote + Points 01 and 02 */}
-              <div className="pd-v6-text-panel">
-                <h2 className="pd-v6-main-heading">
-                  {data.introTitle || data.title}
-                </h2>
+      {/* 3. OVERVIEW */}
+      {hasIntro && (
+        <section className="pj-overview" id="pj-overview">
+          <div className="pj-container">
+            <div className="pj-overview-grid">
+              <div className="pj-overview-text">
+                <span className="pj-eyebrow pj-eyebrow-maroon">
+                  {data.tag || 'Enterprise Initiative'}
+                </span>
+                <h2 className="pj-heading">{data.introTitle || data.title}</h2>
 
-                <div className="pd-v6-lead-bar">
-                  <div className="pd-v6-accent-strip"></div>
-                  <p className="pd-v6-lead-quote">
-                    Strategic modernization and sustainable technology deployment engineered for scale and community empowerment.
-                  </p>
+                <p className="pj-lead">
+                  Strategic modernization and sustainable technology deployment engineered for scale and community empowerment.
+                </p>
+
+                {data.introText && <p className="pj-body">{data.introText}</p>}
+              </div>
+
+              {data.introImage && (
+                <div className="pj-overview-media">
+                  <div className="pj-media-frame"></div>
+                  <div className="pj-media-img">
+                    <img
+                      src={process.env.PUBLIC_URL + data.introImage}
+                      alt={data.introTitle || data.title || 'Strategic Overview'}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="pj-media-tab">
+                    <strong>Strategic Venture</strong>
+                    <span>High Precision &amp; Scalability</span>
+                  </div>
                 </div>
-
-                {data.introText && (
-                  <div className="pd-v6-body-text">
-                    <p>{data.introText}</p>
-                  </div>
-                )}
-
-                {leftCards.length > 0 && (
-                  <div className="pd-v5-intro-cards-list pd-v6-highlight-grid">
-                    {leftCards.map((card, i) => (
-                      <div key={i} className="pd-v6-highlight-card">
-                        <span className="pd-v6-card-num">0{i + 1}</span>
-                        <p>{card.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Right Column: Image Frame + Point 03 Directly Under Image */}
-              <div className="pd-v6-visual-panel" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {data.introImage && (
-                  <div className="pd-v6-image-frame">
-                    <div className="pd-v6-backdrop-ring"></div>
-                    <div className="pd-v6-img-container">
-                      <img
-                        src={process.env.PUBLIC_URL + data.introImage}
-                        alt={data.introTitle || data.title || 'Strategic Overview'}
-                        loading="lazy"
-                      />
-                      <div className="pd-v6-img-gradient-overlay"></div>
-                    </div>
-
-                    <div className="pd-v6-floating-tag">
-                      <div className="pd-v6-tag-info">
-                        <span className="pd-v6-tag-title">Strategic Venture</span>
-                        <span className="pd-v6-tag-desc">High Precision & Scalability</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {rightCard && (
-                  <div className="pd-v5-intro-cards-list pd-v6-highlight-grid">
-                    <div className="pd-v6-highlight-card">
-                      <span className="pd-v6-card-num">03</span>
-                      <p>{rightCard.text}</p>
-                    </div>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
+
+            {highlightsList.length > 0 && (
+              <ol className={`pj-points pj-points-${Math.min(highlightsList.length, 4)}`}>
+                {highlightsList.map((card, i) => (
+                  <li key={i} className="pj-point">
+                    <span className="pj-point-num">{String(i + 1).padStart(2, '0')}</span>
+                    <p>{card.text}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
         </section>
       )}
 
-      {/* 3. Video / Solutions Section */}
-      {(data.video || data.description) && (
-        <section className={`pd-v5-innovation ${isPlaying ? 'cinema-mode' : ''}`}>
-          <div className="pd-v5-container">
-            <div className="pd-v5-grid">
+      {/* 4. VIDEO / SOLUTIONS */}
+      {hasVideo && (
+        <section
+          className={`pj-video ${isPlaying ? 'is-playing' : ''}`}
+          id="pj-video"
+        >
+          <div className="pj-container">
+            <div className={`pj-video-grid ${data.video ? '' : 'no-video'}`}>
               {data.video && (
-                <div className="pd-v5-video-wrapper">
+                <div className="pj-video-stage">
                   <div
-                    className={`pd-v5-card ${isPlaying ? 'active-glow' : ''}`}
-                    style={{ position: 'relative', overflow: 'hidden', cursor: 'pointer' }}
+                    className={`pj-video-card ${isPlaying ? 'is-active' : ''}`}
                     onClick={handleTogglePlay}
                   >
                     <video
@@ -384,7 +409,7 @@ const ProjectDetail = () => {
                       key={protectedVideoUrl}
                       loop
                       playsInline
-                      className="pd-v5-video"
+                      className="pj-video-el"
                       muted
                       controlsList="nodownload noRemotePlayback"
                       disablePictureInPicture
@@ -392,101 +417,102 @@ const ProjectDetail = () => {
                       {protectedVideoUrl && <source src={protectedVideoUrl} type="video/mp4" />}
                     </video>
 
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        zIndex: 10,
-                        background: 'transparent',
-                      }}
-                    ></div>
+                    {/* transparent shield keeps native controls / context menu away */}
+                    <div className="pj-video-shield"></div>
 
                     {!isPlaying && (
-                      <div className="pd-v5-play-overlay" style={{ zIndex: 11 }}>
-                        <div className="pd-v5-pulse-circle">▶</div>
-                        <p className="pd-v5-play-text">WATCH VIDEO</p>
+                      <div className="pj-video-play">
+                        <span className="pj-play-circle">▶</span>
+                        <span className="pj-play-text">WATCH VIDEO</span>
                       </div>
                     )}
                   </div>
                 </div>
               )}
 
-              <div className="pd-v5-text-box">
-                <h2 className="pd-v5-title">
+              <div className="pj-video-copy">
+                <h2 className="pj-heading">
                   {data.title} <br />
-                  <span className="red-accent">{data.subtitle || 'Solutions'}</span>
+                  <span className="pj-accent">{data.subtitle || 'Solutions'}</span>
                 </h2>
-                <div className="pd-v5-divider"></div>
-                <p className="pd-v5-description">{data.description}</p>
+                <p className="pj-body">{data.description}</p>
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Social Channels Section */}
+      {/* 5. SOCIAL BAND */}
       {data.socialLinks && data.socialLinks.length > 0 && (
-        <section className="pd-v5-social-section">
-          <div className="pd-v5-container">
-            <div className="pd-v5-social-content">
-              <h3 className="pd-v5-social-text">Connect and stay updated through our official channels</h3>
-              <div className="pd-v5-social-icons">
-                {data.socialLinks.map((link, i) => (
-                  <a
-                    key={i}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pd-v5-social-link"
-                    aria-label={link.platform}
-                  >
-                    {link.platform === 'instagram' && <FaInstagram />}
-                    {link.platform === 'youtube' && <FaYoutube />}
-                    {link.platform === 'google' && <FaGoogle />}
-                  </a>
-                ))}
-              </div>
+        <section className="pj-social">
+          <div className="pj-container pj-social-inner">
+            <h3 className="pj-social-text">
+              Connect and stay updated through our official channels
+            </h3>
+            <div className="pj-social-icons">
+              {data.socialLinks.map((link, i) => (
+                <a
+                  key={i}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pj-social-link"
+                  aria-label={link.platform}
+                >
+                  {link.platform === 'instagram' && <FaInstagram />}
+                  {link.platform === 'youtube' && <FaYoutube />}
+                  {link.platform === 'google' && <FaGoogle />}
+                </a>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 5. Why We Are Different Section */}
-      {data.differentText && data.differentText.length > 0 && (
-        <section className="pd-v5-different-section">
-          <div className="pd-v5-container">
-            <div className="pd-v5-different-content">
-              <h2 className="pd-v5-different-title">{data.differentTitle || 'Why we are different?'}</h2>
-              <div className="pd-v5-different-text-box">
-                {data.differentText.map((para, idx) => (
-                  <p key={idx} className="pd-v5-different-p">{para}</p>
-                ))}
-              </div>
+      {/* 6. WHY WE ARE DIFFERENT */}
+      {hasDifferent && (
+        <section className="pj-different" id="pj-different">
+          <div className="pj-container pj-different-grid">
+            <div className="pj-different-head">
+              <span className="pj-eyebrow pj-eyebrow-maroon">Aaryans</span>
+              <h2 className="pj-heading">{data.differentTitle || 'Why we are different?'}</h2>
+            </div>
+            <div className="pj-different-copy">
+              {data.differentText.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 6. Future Prospects Section */}
-      {data.futureProspects && data.futureProspects.length > 0 && (
-        <section className="pd-v5-future-prospects">
-          <div className="pd-v5-container">
-            <h3 className="pd-v5-future-main-title">{data.futureTitle || 'FUTURE PROSPECTS'}</h3>
-            {data.futureProspects.map((item, index) => (
-              <div key={index} className={`pd-v5-future-row ${index % 2 !== 0 ? 'reverse' : ''}`}>
-                <div className="pd-v5-future-text-block">
-                  <p>{item.text}</p>
-                </div>
-                {item.image && (
-                  <div className="pd-v5-future-image-block">
-                    <img src={process.env.PUBLIC_URL + item.image} alt={`Future Prospect ${index + 1}`} />
+      {/* 7. FUTURE PROSPECTS */}
+      {hasFuture && (
+        <section className="pj-future" id="pj-future">
+          <div className="pj-container">
+            <h3 className="pj-future-title">{data.futureTitle || 'FUTURE PROSPECTS'}</h3>
+            <div className="pj-future-list">
+              {data.futureProspects.map((item, index) => (
+                <article
+                  key={index}
+                  className={`pj-future-row ${index % 2 !== 0 ? 'reverse' : ''} ${item.image ? '' : 'no-image'}`}
+                >
+                  <div className="pj-future-copy">
+                    <span className="pj-future-num">{String(index + 1).padStart(2, '0')}</span>
+                    <p>{item.text}</p>
                   </div>
-                )}
-              </div>
-            ))}
+                  {item.image && (
+                    <div className="pj-future-media">
+                      <img
+                        src={process.env.PUBLIC_URL + item.image}
+                        alt={`Future Prospect ${index + 1}`}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}

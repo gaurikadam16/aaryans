@@ -1,9 +1,37 @@
 // src/components/Navbar.jsx
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
-const projectData = {
+/* =========================================
+   OUR INDUSTRIES dropdown
+   ========================================= */
+const industriesData = {
+  "Agri Tech": [
+    "Hydroponic Farming",
+    "Organic Farming"
+  ],
+  "Artificial Intelligence": [],
+  "Hydrogen Economy": [
+    "Mukti Vehicle",
+    "Bhakti Vehicle",
+    "Rocket Engine",
+    "Hydrogen Engine (UAV)",
+    "Soham Plant"
+  ],
+  "Information Technology": [
+    "Aaryans Search Engine - Lookup",
+    "Entertainment App - Idiot Box",
+    "Financial App - My Treasury"
+  ],
+  "Media & Entertainment": ['Aatharv Events', 'Agc Sports', 'Sumukh Production ( Marathi Film Production House)', 'Vishwavinayak Production (Film Production House)', 'News Uncut (Marathi News Channel)', 'OTT Apps: “Idiot box” And “Saltpix”', 'Praja Jagruti (Marathi Newspaper)', 'Sumukh Chitra (Theatre Company)', 'Swarang Infotainment Channel'],
+   "Publication's": ['Chitran Magazine (Education In Arts And Drawing)', 'Onecut (Entertainment Magazine)', 'Masters Stroke (Business Magazine)', 'Swaroop Creation (Book Publishing And Printing House)']
+};
+
+/* =========================================
+   R&D dropdown
+   ========================================= */
+const rndData = {
   "Semiconductor / Micro Electronics": [
     "Aaryans Fab Briefcase",
     "Moscon Product"
@@ -20,7 +48,6 @@ const projectData = {
     "Information Robots",
     "Robotic Kit - Education"
   ],
-  "Artificial Intelligence": [],
   "Space Technology": [
     "Space Debris",
     "Space Debris (Lab Demo)"
@@ -64,13 +91,6 @@ const projectData = {
     "E4W Battery Management System",
     "E4W Power Trail"
   ],
-  "Hydrogen Economy": [
-    "Mukti Vehicle",
-    "Bhakti Vehicle",
-    "Rocket Engine",
-    "Hydrogen Engine (UAV)",
-    "Soham Plant"
-  ],
   "Quantum Technology": [
     "Quantum Navigation",
     "Quantum Clock",
@@ -85,15 +105,6 @@ const projectData = {
   ],
   "Digital Infrastructure": [
     "Data Centre Set Up"
-  ],
-  "Information Technology": [
-    "Aaryans Search Engine - Lookup",
-    "Entertainment App - Idiot Box",
-    "Financial App - My Treasury"
-  ],
-  "Agri Tech": [
-    "Hydroponic Farming",
-    "Organic Farming"
   ],
   "Health care tech": [
     "Injectables",
@@ -111,7 +122,7 @@ const projectData = {
 const slugOverrides = {
   // Direct category clicks
   "Artificial Intelligence": "artificial-intelligence",
-  
+
   // Specific projects
   "Aaryans Fab Briefcase": "aaryans-fab-briefcase",
   "Moscon Product": "moscon-product",
@@ -166,7 +177,7 @@ const slugOverrides = {
   "Bifacial Solar Panel": "bifacial-solar-panel",
   "Wind Turbines & Wave Energy": "wind-turbines-wave-energy",
   "Data Centre Set Up": "data-centre-set-up",
-  "Aaryans Search Engine - Lookup":"indian-search-engine",
+  "Aaryans Search Engine - Lookup": "indian-search-engine",
   "Entertainment App - Idiot Box": "entertainment-app-idiot-box",
   "Financial App - My Treasury": "financial-app-my-treasury",
   "Hydroponic Farming": "hydroponic-farming",
@@ -179,12 +190,81 @@ const slugOverrides = {
   "Graphene Thermal Material": "graphene-thermal-material"
 };
 
+const resolveSlug = (text) => {
+  if (slugOverrides[text]) return slugOverrides[text];
+  return text
+    .toLowerCase()
+    .replace(/&/g, '')
+    .replace(/[/\\#,+()$~%.'":*?<>{}]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+};
+
+// every slug a dropdown links to (projects + categories without projects),
+// used to highlight the right menu label on a project page
+const collectSlugs = (data) => {
+  const slugs = new Set();
+  Object.entries(data).forEach(([category, items]) => {
+    if (items && items.length > 0) items.forEach((item) => slugs.add(resolveSlug(item)));
+    else slugs.add(resolveSlug(category));
+  });
+  return slugs;
+};
+
+// Both mega menus share the same UI; only label + data differ.
+// Both keep the existing /project/:slug routes.
+const megaMenus = {
+  industries: {
+    label: 'OUR INDUSTRIES',
+    eyebrow: 'Our Industries',
+    data: industriesData,
+    slugs: collectSlugs(industriesData)
+  },
+  rnd: {
+    label: 'R&D',
+    eyebrow: 'Research & Development',
+    data: rndData,
+    slugs: collectSlugs(rndData)
+  }
+};
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [activeCategory, setActiveCategory] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const hoverTimer = useRef(null);
+  const { pathname } = useLocation();
+
+  // highlights the link of the page that is currently open
+  const isCurrent = (path) => (path === '/' ? pathname === '/' : pathname.startsWith(path));
+  const aboutCurrent = ['/about', '/our-team', '/chairman-desk', '/md-desk', '/ceo-desk'].some((p) => pathname.startsWith(p));
+
+  // which mega menu owns the project page that is open
+  const projectSlug = pathname.startsWith('/project/') ? decodeURIComponent(pathname.split('/')[2] || '') : null;
+  const isMegaCurrent = (menuKey) => !!projectSlug && megaMenus[menuKey].slugs.has(projectSlug);
+
+  // Hover intent: switching category waits a moment, so sweeping the mouse
+  // diagonally across the category list toward the project links does not
+  // swap the panel before the cursor gets there.
+  const cancelHover = () => {
+    if (hoverTimer.current) {
+      clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  };
+  const queueCategory = (category) => {
+    cancelHover();
+    hoverTimer.current = setTimeout(() => setActiveCategory(category), 140);
+  };
+  const selectCategory = (category) => {
+    cancelHover();
+    setActiveCategory(category);
+  };
+
+  useEffect(() => cancelHover, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -201,15 +281,34 @@ const Navbar = () => {
   }, []);
 
   const closeMenu = () => {
+    cancelHover();
     setMenuOpen(false);
     setActiveDropdown(null);
     setActiveCategory(null);
     window.scrollTo(0, 0);
   };
 
+  const openDropdown = (name) => {
+    if (activeDropdown !== name) {
+      cancelHover();
+      setActiveCategory(null);
+    }
+    setActiveDropdown(name);
+  };
+
+  const closeDropdown = () => {
+    cancelHover();
+    setActiveDropdown(null);
+    setActiveCategory(null);
+  };
+
   const toggleDropdown = (name) => {
     if (isMobile) {
-      setActiveDropdown(activeDropdown === name ? null : name);
+      if (activeDropdown === name) closeDropdown();
+      else openDropdown(name);
+    } else {
+      // desktop: a click (or tap) also opens the menu, for touch screens
+      openDropdown(name);
     }
   };
 
@@ -217,15 +316,152 @@ const Navbar = () => {
     setActiveCategory(activeCategory === catKey ? null : catKey);
   };
 
-  const resolveSlug = (text) => {
-    if (slugOverrides[text]) return slugOverrides[text];
-    return text
-      .toLowerCase()
-      .replace(/&/g, '')
-      .replace(/[/\\#,+()$~%.'":*?<>{}]/g, '')
-      .trim()
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-');
+  // Renders OUR INDUSTRIES and R&D with the exact same mega menu UI
+  const renderMegaDropdown = (menuKey) => {
+    const { label, eyebrow, data } = megaMenus[menuKey];
+    const categoryKeys = Object.keys(data);
+
+    // Desktop: the right-hand panel shows the hovered category
+    // (the first one until the visitor hovers another).
+    const shownCategory =
+      activeCategory && Object.prototype.hasOwnProperty.call(data, activeCategory)
+        ? activeCategory
+        : categoryKeys[0];
+    const shownItems = data[shownCategory] || [];
+
+    return (
+      <div
+        key={menuKey}
+        className={`dropdown-wrapper is-mega ${activeDropdown === menuKey ? 'is-open' : ''}`}
+        onMouseEnter={() => !isMobile && openDropdown(menuKey)}
+        onMouseLeave={() => !isMobile && closeDropdown()}
+        onClick={() => toggleDropdown(menuKey)}
+      >
+        <span className={`nav-link-item ${isMegaCurrent(menuKey) ? 'is-current' : ''}`}>
+          {label} <small className="drop-icon">▼</small>
+        </span>
+
+        {activeDropdown === menuKey && (
+          <div className="project-simple-dropdown" onClick={(e) => e.stopPropagation()}>
+            <div className="mega-inner">
+              {isMobile ? (
+                /* MOBILE: accordion */
+                <div className="mega-grid">
+                  {Object.entries(data).map(([category, items]) => {
+                    const hasSubItems = items && items.length > 0;
+                    const isOpen = activeCategory === category;
+
+                    return (
+                      <div key={category} className="mega-col item-group">
+                        {hasSubItems ? (
+                          <>
+                            <div
+                              className={`item-label ${isOpen ? 'active-label' : ''}`}
+                              onClick={() => toggleCategory(category)}
+                            >
+                              <span>{category.toUpperCase()}</span>
+                              <span className="arrow-small">{isOpen ? '▲' : '▼'}</span>
+                            </div>
+
+                            {isOpen && (
+                              <div className="sub-menu-list">
+                                {items.map((item, i) => (
+                                  <Link
+                                    key={i}
+                                    to={`/project/${resolveSlug(item)}`}
+                                    onClick={closeMenu}
+                                  >
+                                    {item.replace(/^E[24]W\s+/, '')}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <Link
+                            to={`/project/${resolveSlug(category)}`}
+                            className="item-label single-link"
+                            onClick={closeMenu}
+                          >
+                            {category.toUpperCase()}
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                /* DESKTOP: categories on the left, projects on the right */
+                <div className="mega-shell">
+                  <ul className="mega-cats">
+                    {Object.entries(data).map(([category, items]) => {
+                      const hasSubItems = items && items.length > 0;
+                      const isShown = shownCategory === category;
+
+                      return (
+                        <li key={category}>
+                          {hasSubItems ? (
+                            <button
+                              type="button"
+                              className={`mega-cat ${isShown ? 'is-active' : ''}`}
+                              onMouseEnter={() => queueCategory(category)}
+                              onMouseLeave={cancelHover}
+                              onFocus={() => selectCategory(category)}
+                              onClick={() => selectCategory(category)}
+                            >
+                              <span>{category}</span>
+                              <span className="mega-cat-arrow" aria-hidden="true">→</span>
+                            </button>
+                          ) : (
+                            <Link
+                              to={`/project/${resolveSlug(category)}`}
+                              className={`mega-cat ${isShown ? 'is-active' : ''}`}
+                              onMouseEnter={() => queueCategory(category)}
+                              onMouseLeave={cancelHover}
+                              onFocus={() => selectCategory(category)}
+                              onClick={closeMenu}
+                            >
+                              <span>{category}</span>
+                              <span className="mega-cat-arrow" aria-hidden="true">→</span>
+                            </Link>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="mega-panel" key={shownCategory} onMouseEnter={cancelHover}>
+                    <span className="mega-eyebrow">{eyebrow}</span>
+                    <h3 className="mega-panel-title">{shownCategory}</h3>
+
+                    {shownItems.length > 0 ? (
+                      <ul className="mega-links">
+                        {shownItems.map((item, i) => (
+                          <li key={i}>
+                            <Link to={`/project/${resolveSlug(item)}`} onClick={closeMenu}>
+                              <span>{item.replace(/^E[24]W\s+/, '')}</span>
+                              <span className="mega-link-arrow" aria-hidden="true">→</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <Link
+                        to={`/project/${resolveSlug(shownCategory)}`}
+                        className="mega-explore"
+                        onClick={closeMenu}
+                      >
+                        Explore <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -237,9 +473,12 @@ const Navbar = () => {
             <img src="https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/Aaryans_logo_new_01.jpg" alt="Aaryans Group" />
           </Link>
 
-          <div 
-            className={`menu-toggle ${menuOpen ? 'is-active' : ''}`} 
+          <div
+            className={`menu-toggle ${menuOpen ? 'is-active' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
+            role="button"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             <span className="bar"></span>
             <span className="bar"></span>
@@ -247,81 +486,25 @@ const Navbar = () => {
           </div>
 
           <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
-            <Link to="/" className="nav-link-item" onClick={closeMenu}>HOME</Link>
+            <Link to="/" className={`nav-link-item ${isCurrent('/') ? 'is-current' : ''}`} onClick={closeMenu}>HOME</Link>
 
-            {/* OUR PROJECTS MEGA DROPDOWN */}
-            <div 
-              className="dropdown-wrapper"
-              onMouseEnter={() => !isMobile && setActiveDropdown('project')}
-              onMouseLeave={() => !isMobile && (setActiveDropdown(null), setActiveCategory(null))}
-              onClick={() => toggleDropdown('project')}
-            >
-              <span className="nav-link-item">OUR PROJECTS <small className="drop-icon">▼</small></span>
+            {/* OUR INDUSTRIES MEGA DROPDOWN */}
+            {renderMegaDropdown('industries')}
 
-              {activeDropdown === 'project' && (
-                <div className="project-simple-dropdown" onClick={(e) => e.stopPropagation()}>
-                  <div className="mega-grid">
-                    {Object.entries(projectData).map(([category, items]) => {
-                      const hasSubItems = items && items.length > 0;
-                      const isOpen = activeCategory === category;
+            {/* R&D MEGA DROPDOWN */}
+            {renderMegaDropdown('rnd')}
 
-                      return (
-                        <div key={category} className="mega-col item-group">
-                          {hasSubItems ? (
-                            <>
-                              <div
-                                className={`item-label ${isOpen ? 'active-label' : ''}`}
-                                onClick={() => toggleCategory(category)}
-                                style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                              >
-                                <span>{category.toUpperCase()}</span>
-                                <span className="arrow-small" style={{ marginLeft: '8px', fontSize: '0.75rem' }}>
-                                  {isOpen ? '▲' : '▼'}
-                                </span>
-                              </div>
-
-                              {isOpen && (
-                                <div className="sub-menu-list">
-                                  {items.map((item, i) => (
-                                    <Link 
-                                      key={i} 
-                                      to={`/project/${resolveSlug(item)}`} 
-                                      onClick={closeMenu}
-                                    >
-                                      {item.replace(/^E[24]W\s+/, '')}
-                                    </Link>
-                                  ))}
-                                </div>
-                              )}
-                            </>
-                          ) : (
-                            <Link 
-                              to={`/project/${resolveSlug(category)}`} 
-                              className="item-label single-link" 
-                              onClick={closeMenu}
-                            >
-                              {category.toUpperCase()}
-                            </Link>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link to="/career" className="nav-link-item" onClick={closeMenu}>CAREER</Link>
-            <Link to="/gallery" className="nav-link-item" onClick={closeMenu}>GALLERY</Link>
+            <Link to="/career" className={`nav-link-item ${isCurrent('/career') ? 'is-current' : ''}`} onClick={closeMenu}>CAREER</Link>
+            <Link to="/gallery" className={`nav-link-item ${isCurrent('/gallery') ? 'is-current' : ''}`} onClick={closeMenu}>GALLERY</Link>
 
             {/* ABOUT US DROPDOWN */}
-            <div 
-              className="dropdown-wrapper"
-              onMouseEnter={() => !isMobile && setActiveDropdown('about')}
-              onMouseLeave={() => !isMobile && setActiveDropdown(null)}
+            <div
+              className={`dropdown-wrapper ${activeDropdown === 'about' ? 'is-open' : ''}`}
+              onMouseEnter={() => !isMobile && openDropdown('about')}
+              onMouseLeave={() => !isMobile && closeDropdown()}
               onClick={() => toggleDropdown('about')}
             >
-              <span className="nav-link-item">ABOUT US <small className="drop-icon">▼</small></span>
+              <span className={`nav-link-item ${aboutCurrent ? 'is-current' : ''}`}>ABOUT US <small className="drop-icon">▼</small></span>
 
               {activeDropdown === 'about' && (
                 <div className="standard-dropdown" onClick={(e) => e.stopPropagation()}>

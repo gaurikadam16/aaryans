@@ -1,618 +1,580 @@
-/* --- 1. GLOBAL PAGE WRAPPER --- */
-.career-page-wrapper {
-  margin: 0;
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+/* ===================================================
+   SCOPE, RESET & VARIABLES (only affects the Career page)
+   Same design tokens as the Home page.
+   =================================================== */
+.cr-page,
+.cr-page *,
+.cr-page *::before,
+.cr-page *::after {
+  box-sizing: border-box;
+}
+
+.cr-page {
+  --maroon: #6e1a1d;
+  --maroon-deep: #4a0f12;
+  --maroon-night: #2c080a;
+  --gold: #e8c27a;
+  --gold-line: #b8893f;
+  --ink: #17120f;
+  --paper: #ffffff;
+  --mist: #f6f2ee;
+  --line: #e6dfd8;
+  --muted: #6b6461;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-y: clamp(64px, 9vw, 120px);
+  /* Height of your fixed navbar. Change this one value if it changes. */
+  --nav-offset: 84px;
+
   width: 100%;
-  padding-top: 80px; 
-  background-color: #fcfaf9;
-  font-family: 'Inter', sans-serif;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  background: var(--paper);
+  padding-top: var(--nav-offset);
+  font-family: var(--font-body);
+  color: var(--ink);
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* --- 2. HERO SECTION (same as Gallery hero) --- */
-.career-hero {
-  position: relative;
+.cr-container {
   width: 100%;
-  height: 520px;
-  overflow: hidden;
-  background-color: #000;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-.hero-full-image {
-  position: absolute;
-  inset: 0;
+/* Defensive resets (zero specificity so they never override components) */
+.cr-page :where(a) { text-decoration: none; }
+.cr-page :where(button, input) { font-family: inherit; }
+.cr-page :where(img) { display: block; max-width: 100%; filter: none; opacity: 1; }
+.cr-page :where(section, aside) { position: relative; margin: 0; }
+.cr-page :where(h1, h2, h3, h4, p) { text-shadow: none; }
+
+.cr-page button:focus-visible,
+.cr-page input:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 3px;
+}
+
+.cr-section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  margin: 0;
+  max-width: 760px;
+  color: var(--ink);
+}
+.cr-section-title span { color: var(--maroon); }
+
+/* ===================================================
+   SECTION 1: HERO + SEARCH
+   =================================================== */
+.cr-hero {
+  display: flex;
+  min-height: clamp(460px, 62vh, 600px);
+  background: var(--maroon-night);
+  color: #ffffff;
+  overflow: hidden;
+}
+.cr-hero-bg { position: absolute; inset: 0; }
+.cr-hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  display: block;
-  z-index: 1;
 }
-
-.hero-overlay-dark {
+.cr-hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.55) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(34, 6, 8, 0.92) 0%, rgba(34, 6, 8, 0.65) 48%, rgba(34, 6, 8, 0.2) 100%),
+    linear-gradient(0deg, rgba(34, 6, 8, 0.75) 0%, rgba(34, 6, 8, 0) 40%);
+}
+.cr-hero::after {
+  content: '';
+  position: absolute;
   z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--maroon) 0%, var(--gold-line) 60%, var(--gold) 100%);
 }
 
-.hero-content {
+.cr-hero-inner {
   position: relative;
-  width: 100%;
-  max-width: 900px;
-  padding: 0 24px;
-  box-sizing: border-box;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: clamp(40px, 7vw, 88px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.cr-hero-text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+}
+.cr-hero-subtitle {
+  order: -1;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  z-index: 3;
-}
-
-.hero-title {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.12em;
-  padding-left: 0.12em; /* balances trailing letter-spacing so text is truly centered */
+  gap: 12px;
+  margin: 0 0 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: #ffffff;
-  margin: 0;
-  opacity: 0;
-  animation: heroTitleIn 1s ease-out forwards;
+  color: var(--gold);
 }
-
-.innovation-line {
-  width: 80px;
+.cr-hero-subtitle::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.cr-hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2.4px;
+  margin: 0;
+  color: #ffffff;
+}
+.cr-hero-line {
+  width: 72px;
   height: 3px;
-  background: #ffffff;
-  border-radius: 2px;
-  margin: 20px auto;
-  transform: scaleX(0);
-  animation: heroLineIn 0.8s 0.5s ease-out forwards;
+  margin-top: 26px;
+  background: var(--gold);
+  transform-origin: left center;
+  animation: crLineIn 0.8s 0.4s ease-out both;
 }
-
-.hero-subtitle {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.25em;
-  padding-left: 0.25em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-  opacity: 0;
-  animation: heroFadeUp 0.8s 0.8s ease-out forwards;
-}
-
-/* --- HERO RESPONSIVE --- */
-@media (max-width: 992px) {
-  .career-hero { height: 460px; }
-}
-
-@media (max-width: 768px) {
-  .career-hero { height: 400px; }
-  .hero-content { padding: 0 20px; }
-  .hero-title { letter-spacing: 0.08em; padding-left: 0.08em; }
-  .innovation-line { width: 60px; margin: 16px auto; }
-  .hero-subtitle { letter-spacing: 0.18em; padding-left: 0.18em; }
-}
-
-@media (max-width: 480px) {
-  .career-hero { height: 340px; }
-  .hero-content { padding: 0 16px; }
-  .hero-title { font-size: 2.2rem; letter-spacing: 0.06em; padding-left: 0.06em; }
-  .innovation-line { width: 50px; margin: 14px auto; }
-  .hero-subtitle { font-size: 0.75rem; letter-spacing: 0.12em; padding-left: 0.12em; }
-}
-
-@media (max-width: 360px) {
-  .career-hero { height: 300px; }
-  .hero-title { font-size: 1.9rem; }
-  .hero-subtitle { font-size: 0.7rem; }
-}
-
-/* --- 3. BREADCRUMBS (CENTERED) --- */
-.career-breadcrumb {
-  background: #ffffff;
-  padding: 20px 0;
-  border-bottom: 1px solid #efe5e5;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.breadcrumb-inner {
-  width: 100%;
-  max-width: 1200px; 
-  padding: 0 20px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #6e5a5a;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.breadcrumb-inner span {
-  color: #d1c1c1;
-  margin: 0 10px;
-}
-
-/* --- 4. SEARCH SECTION (MID-CENTERED) --- */
-.career-search-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 80px 20px;
-  background-color: #fcfaf9;
-  width: 100%;
-}
-
-.search-card-container {
-  background: #ffffff;
-  width: 100%;
-  max-width: 850px; 
-  padding: 60px 40px;
-  border-radius: 0;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
-  text-align: center;
-  margin: 0 auto;
-}
-
-.search-card-container h2 {
-  font-size: 2.2rem;
-  color: #1a0a0a;
-  margin-bottom: 30px;
-  font-weight: 700;
-}
-
-.search-input-wrapper {
-  display: flex;
-  background: #fff;
-  border: 1px solid #e5dada;
-  border-radius: 0; 
-  padding: 6px;
-  transition: all 0.3s;
-}
-
-.search-input-wrapper:focus-within {
-  border-color: #5c1c1c;
-  box-shadow: 0 0 0 4px rgba(92, 28, 28, 0.05);
-}
-
-.search-input-wrapper input {
-  flex: 1;
-  padding: 15px 25px;
-  border: none;
-  outline: none;
-  font-size: 1.1rem;
-  background: transparent;
-}
-
-/* Updated Search Button */
-.search-input-wrapper button {
-  background: #5c1c1c;
-  color: #ffffff;
-  border: none;
-  padding: 0 45px;
-  font-weight: 700;
-  border-radius: 0;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.search-input-wrapper button:hover {
-  background: #1a0a0a;
-}
-
-/* --- 5. JOBS LIST --- */
-.jobs-list-container {
-  padding: 60px 10%;
-}
-
-.title-accent {
-  font-size: 2.2rem;
-  color: #1a0a0a;
-  margin-bottom: 40px;
-  font-weight: 800;
-}
-
-.title-accent span { color: #5c1c1c; }
-
-.jobs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-}
-
-.job-card {
-  background: #ffffff;
-  border: 1px solid #f2ecec;
-  border-radius: 0;
-  padding: 35px;
-  transition: all 0.3s ease;
-}
-
-.job-card:hover {
-  transform: translateY(-10px);
-  border-color: #5c1c1c;
-  box-shadow: 0 20px 40px rgba(92, 28, 28, 0.08);
-}
-
-.job-card-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 25px;
-}
-
-.dept-tag {
-  background: #fdf2f2;
-  color: #5c1c1c;
-  padding: 6px 14px;
-  border-radius: 0;
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.date-text { color: #948585; font-size: 0.85rem; }
-
-.job-role-title {
-  font-size: 1.5rem;
-  color: #1a0a0a;
-  margin-bottom: 30px;
-  font-weight: 700;
-}
-
-/* 1. THE OVERLAY */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999 !important;
-  backdrop-filter: blur(5px);
-}
-
-/* 2. THE MODAL CARD */
-.modal-card {
-  background: white;
-  padding: 30px;
-  border-radius: 0;
-  width: 90%;
-  max-width: 550px;
-  max-height: 85vh;
-  overflow-y: auto;
-  position: relative;
-  z-index: 10000 !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-/* 3. CLOSE BUTTON */
-.close-modal {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 28px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #333;
-  z-index: 10001;
-}
-
-/* 4. HUBSPOT CONTAINER */
-#hubspot-form-container {
-  width: 100%;
-  margin-top: 10px;
-}
-
-/* Updated Job Apply Button */
-.apply-btn-primary {
-  width: 100%;
-  background: #5c1c1c;
-  color: #fff;
-  border: none;
-  padding: 15px;
-  border-radius: 0;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.apply-btn-primary:hover {
-  background: #1a0a0a;
-}
-
-/* --- 6. STUDENTS SECTION --- */
-.students-section {
-  padding: 80px 10% 120px;
-  background-color: #fcfaf9; 
-}
-
-.students-glass-card {
-  background: #ffffff;
-  padding: 80px 60px;
-  border-radius: 0;
-  border: 1px solid #f2ecec;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.03);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.students-glass-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 50px 90px rgba(92, 28, 28, 0.06);
-}
-
-.students-content-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.students-text-left h2 {
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 800;
-  color: #1a0a0a;
-  margin: 0 0 30px 0;
-}
-
-.students-text-left h2 span {
-  color: #5c1c1c; 
-  display: block;
-}
-
-/* Updated Internship Button */
-.internship-btn {
-  background: #5c1c1c;
-  color: #ffffff;
-  border: none;
-  padding: 18px 45px;
-  border-radius: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.internship-btn:hover {
-  background: #1a0a0a;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  transform: scale(1.02);
-}
-
-.students-description-right p {
-  color: #4a3f3f;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.students-description-right strong {
-  color: #1a0a0a;
-  font-weight: 700;
-}
-
-/* --- ANIMATIONS & RESPONSIVE --- */
-@media (max-width: 1100px) { .students-content-grid { gap: 40px; } }
-@media (max-width: 992px) {
-  .students-content-grid { grid-template-columns: 1fr; text-align: center; gap: 50px; }
-  .students-glass-card { padding: 60px 30px; }
-  .students-text-left h2 { font-size: 2.8rem; }
-}
-@media (max-width: 480px) {
-  .students-text-left h2 { font-size: 2.2rem; }
-  .students-description-right p { font-size: 1rem; }
-  .internship-btn { width: 100%; padding: 16px 20px; }
-}
-
-@keyframes heroTitleIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes heroLineIn {
+@keyframes crLineIn {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
-@media (max-width: 768px) {
-  .search-input-wrapper { flex-direction: column; background: transparent; border: none; }
-  .search-input-wrapper input { border: 1px solid #e5dada; border-radius: 0; margin-bottom: 10px; background: #fff; }
-  .search-input-wrapper button { padding: 18px; border-radius: 0; }
-}
-
-/* --- MODAL STYLES --- */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
+/* Search card (glass panel, like the Home "up next" card) */
+.cr-search-card {
   width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  max-width: 400px;
+  flex-shrink: 0;
+  padding: 28px 26px;
+  background: rgba(20, 4, 6, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.cr-search-card h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  margin: 0 0 20px;
+  color: #ffffff;
+}
+.cr-search-input {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-  backdrop-filter: blur(5px);
+  flex-direction: column;
+  gap: 10px;
+}
+.cr-search-input input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 14.5px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.cr-search-input input::placeholder { color: rgba(255, 255, 255, 0.6); }
+.cr-search-input input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+}
+.cr-search-input button {
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--maroon-night);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cr-search-input button:hover {
+  background: transparent;
+  color: var(--gold);
 }
 
-.modal-card {
-  background: #fff;
-  width: 90%;
-  max-width: 500px;
-  padding: 40px;
-  border-radius: 0;
+/* ===================================================
+   SECTION 2: JOBS
+   =================================================== */
+.cr-jobs {
+  padding: var(--section-y) 0;
+  background: var(--paper);
+  scroll-margin-top: var(--nav-offset);
+}
+.cr-jobs-head {
+  margin-bottom: clamp(32px, 4vw, 48px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.cr-jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.cr-job-card {
   position: relative;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  animation: modalPop 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 28px 28px 26px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
-
-@keyframes modalPop {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.close-modal {
+/* gold edge that grows in on hover (same as Home uniqueness cells) */
+.cr-job-card::after {
+  content: '';
   position: absolute;
-  top: 20px;
-  right: 20px;
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: #948585;
-  cursor: pointer;
-  line-height: 1;
+  left: 28px;
+  bottom: 0;
+  width: 56px;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
 }
+/* both variants share the sober light look; accent bar differs slightly */
+.cr-card-maroon { border-top: 3px solid var(--maroon); }
+.cr-card-dark { border-top: 3px solid var(--gold-line); }
 
-.modal-card h3 {
-  color: #1a0a0a;
-  font-size: 1.8rem;
-  margin-bottom: 5px;
+.cr-job-card:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  box-shadow: 0 24px 50px rgba(74, 15, 18, 0.18);
 }
+.cr-job-card:hover::after { transform: scaleX(1); }
 
-.modal-card p {
-  color: #5c1c1c;
-  font-weight: 600;
-  margin-bottom: 30px;
-}
-
-.apply-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-align: left;
-}
-
-.form-group label {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #4a3f3f;
-}
-
-.form-group input {
-  padding: 12px 15px;
-  border: 1px solid #e5dada;
-  border-radius: 0;
-  font-family: inherit;
-}
-
-.file-input {
-  border: 1px dashed #5c1c1c !important;
-  background: #fdf2f2;
-  cursor: pointer;
-}
-
-.submit-app-btn {
-  background: #5c1c1c;
-  color: #fff;
-  border: none;
-  padding: 15px;
-  border-radius: 0;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: 0.3s;
-}
-
-.submit-app-btn:hover {
-  background: #1a0a0a;
-}
-
-/* --- INTERNSHIP MODAL SPECIFIC STYLES --- */
-.internship-modal {
-  max-width: 600px;
-}
-
-.modal-title span {
-  color: #5c1c1c;
-}
-
-.internship-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-top: 25px;
-  max-height: 400px;
-  overflow-y: auto;
-  padding-right: 10px;
-}
-
-.intern-item {
+.cr-job-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 20px;
-  background: #fcfaf9;
-  border: 1px solid #efe5e5;
-  border-radius: 0;
-  transition: 0.3s;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
 }
-
-.intern-item:hover {
-  border-color: #5c1c1c;
-  background: #fff;
+.cr-dept-tag {
+  padding: 5px 12px;
+  background: #fbf3e2;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  color: var(--maroon);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
-
-.intern-info h4 {
-  margin: 0;
-  color: #1a0a0a;
-  font-size: 1.1rem;
-}
-
-.intern-info span {
-  font-size: 0.85rem;
-  color: #948585;
+.cr-date-text {
+  font-size: 12.5px;
   font-weight: 500;
+  color: var(--muted);
+  transition: color 0.3s ease;
 }
+.cr-job-role-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin: 0 0 28px;
+  color: var(--maroon);
+  transition: color 0.3s ease;
+}
+.cr-job-card-footer { margin-top: auto; }
 
-.intern-apply-small {
-  background: transparent;
-  border: 1.5px solid #5c1c1c;
-  color: #5c1c1c;
-  padding: 8px 18px;
-  border-radius: 0;
+.cr-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--maroon);
+  border-radius: 3px;
+  background: var(--maroon);
+  color: #ffffff;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.3s;
+  transition: gap 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.cr-apply-btn:hover { gap: 14px; }
+
+/* card hover state */
+.cr-job-card:hover .cr-job-role-title { color: #ffffff; }
+.cr-job-card:hover .cr-date-text { color: rgba(255, 255, 255, 0.75); }
+.cr-job-card:hover .cr-dept-tag { background: var(--gold); border-color: var(--gold); color: var(--maroon-night); }
+.cr-job-card:hover .cr-apply-btn { background: var(--gold); border-color: var(--gold); color: var(--maroon-night); }
+
+.cr-no-results {
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold-line);
+  border-radius: 6px;
+  color: var(--maroon);
+  font-weight: 600;
+  text-align: center;
 }
 
-.intern-apply-small:hover {
-  background: #5c1c1c;
-  color: #fff;
+/* ===================================================
+   SECTION 3: STUDENT OPPORTUNITIES
+   =================================================== */
+.cr-students {
+  padding: var(--section-y) 0 clamp(64px, 8vw, 96px);
+  background: var(--mist);
+  border-top: 1px solid var(--line);
+}
+.cr-students::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--maroon) 0%, var(--gold-line) 60%, var(--gold) 100%);
+}
+.cr-students-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: stretch;
 }
 
-/* Custom Scrollbar for the list */
-.internship-list::-webkit-scrollbar {
-  width: 6px;
+.cr-students-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(32px, 4vw, 56px);
+  background: var(--maroon-night);
+  border-radius: 6px;
+  color: #ffffff;
+  overflow: hidden;
 }
-.internship-list::-webkit-scrollbar-thumb {
-  background: #e5dada;
-  border-radius: 0;
+.cr-students-card h2 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+  margin: 0 0 28px;
+  color: #ffffff;
+}
+.cr-students-card h2 span { color: var(--gold); }
+
+.cr-internship-btn {
+  padding: 14px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--maroon-night);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cr-internship-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.cr-students-desc {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 8px clamp(20px, 3vw, 36px);
+  border-left: 2px solid var(--gold-line);
+}
+.cr-students-desc p {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--muted);
+}
+.cr-students-desc strong {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+/* ===================================================
+   MODALS (same as Home popup)
+   =================================================== */
+.cr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(23, 18, 15, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.cr-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 36px;
+  background: #ffffff;
+  border-top: 4px solid var(--maroon);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.cr-internship-modal { max-width: 600px; }
+
+.cr-close-modal {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--maroon);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cr-close-modal:hover { background: var(--maroon); color: #ffffff; }
+
+.cr-modal-title {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--maroon);
+  margin: 0 44px 8px 0;
+}
+.cr-modal-title span { color: var(--ink); }
+
+.cr-modal-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cr-page #hubspot-form-container,
+.cr-modal-card #hubspot-form-container {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.cr-internship-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 400px;
+  margin-top: 18px;
+  padding-right: 8px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--maroon) var(--mist);
+}
+.cr-internship-list::-webkit-scrollbar { width: 6px; }
+.cr-internship-list::-webkit-scrollbar-track { background: var(--mist); }
+.cr-internship-list::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 10px; }
+
+.cr-intern-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.25s ease;
+}
+.cr-intern-item:hover { padding-left: 10px; }
+.cr-intern-info h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+  transition: color 0.25s ease;
+}
+.cr-intern-item:hover .cr-intern-info h4 { color: var(--maroon); }
+.cr-intern-info span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cr-intern-apply {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  border: 1px solid var(--maroon);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--maroon);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cr-intern-apply:hover { background: var(--maroon); color: #ffffff; }
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 1000px) {
+  .cr-hero-inner { flex-direction: column; align-items: flex-start; }
+  .cr-search-card { max-width: 520px; }
+  .cr-students-row { grid-template-columns: 1fr; }
+  .cr-students-desc { padding-left: 20px; }
+}
+
+@media (max-width: 768px) {
+  .cr-page { --nav-offset: 56px; }
+  .cr-hero { min-height: 0; }
+  .cr-hero-shade {
+    background: linear-gradient(0deg, rgba(34, 6, 8, 0.92) 0%, rgba(34, 6, 8, 0.65) 55%, rgba(34, 6, 8, 0.45) 100%);
+  }
+  .cr-jobs-grid { grid-template-columns: 1fr; }
+  .cr-modal-card { padding: 28px 20px; }
+}
+
+@media (max-width: 480px) {
+  .cr-intern-item { flex-direction: column; align-items: flex-start; }
+  .cr-internship-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-page *,
+  .cr-page *::before,
+  .cr-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

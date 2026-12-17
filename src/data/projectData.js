@@ -1,4 +1,4 @@
-import { image } from "framer-motion/client";
+﻿import { image } from "framer-motion/client";
 
 export const sectorData = {
   // --- AGRICULTURE ---
@@ -7,9 +7,17 @@ export const sectorData = {
     title: "HYDROPONIC",
     subtitle: "FARMING",
     description: "Modern soil-less cultivation techniques using nutrient-rich water solutions to produce high-yield, pesticide-free crops.",
-    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hydroponic.jpg", 
+    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hydroponic.jpg",
+    introTitle: "Hydroponic Farming",
+    introPoints: [
+      "Hydroponic farming is an innovative agricultural method of growing plants without soil, using a mineral nutrient solution in water.",
+      "This project aims to establish a hydroponic farm focused on cultivating vegetables, herbs, and other crops in a controlled environment.",
+      "The business will use advanced techniques such as vertical farming, greenhouse farming, and AI-based climate control to optimise plant growth and yield.",
+      "Our Commitment: To provide a sustainable and efficient alternative to traditional farming, delivering fresh, chemical-free, and nutritious produce year-round through hydroponic technology.",
+      "Greener Farming: We aim to reduce the environmental impact of farming and contribute to the overall growth of India's agricultural sector.",
+      "Looking Ahead: We aspire to be a leading player in India's hydroponic farming industry, setting benchmarks for quality, sustainability, and innovation, and revolutionising farming through advanced technology to usher in a new era of urban agriculture and food security."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/hydroponic_1.mp4"
-    
   },
   "organic-farming": {
     tag: "Agriculture Sector",
@@ -19,13 +27,15 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/organic.jpg",
     introTitle: "Agriculture / Organic Farming",
     introPoints: [
-      "Aaryans Group has secured a deal to implement organic farming using advanced Israel-based technology, commencing operations in August 2023.",
-      "Land has been acquired in the Satara district of Maharashtra for cultivation, focusing on growing chemical-free fruits and vegetables to supply consumers at highly reasonable rates.",
-      "The initiative aims to meet consumer demand for chemical-pesticide-free foodâ€”a market where roughly 5% of consumers buy 50% of organic produceâ€”while empowering the local community through employment and adequate training."
+      "The Organic Farming Project is focused on establishing an agricultural business that produces organic crops free from synthetic pesticides, fertilisers, and genetically modified organisms (GMOs).",
+      "The project promotes sustainable farming methods that restore soil health, increase biodiversity, and provide consumers with healthy, chemical-free food.",
+      "The business will primarily produce fruits, vegetables, grains, and other agricultural products, offering a wide range of organic food options to local and global markets.",
+      "Our Commitment: To promote sustainable agriculture by producing healthy, chemical-free food products through organic farming.",
+      "Growing Together: We aim to create a positive impact on the environment, support local farmers, contribute to the health and well-being of consumers, and make organic farming a viable, mainstream agricultural practice in India.",
+      "Looking Ahead: We aspire to become a leader in India's organic farming sector, known for high-quality organic produce, environmental sustainability, and healthy living, while expanding globally to meet the growing demand for pesticide-free and sustainable food products."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/organic1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Organic_1.mp4",
-  
     
     differentTitle: "Why we are different?",
     differentText: [
@@ -66,9 +76,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/sugar.jpg",
     introTitle: "Sugar Production",
     introPoints: [
-      "Aaryans Group is taking over an existing sugar factory with a production capacity of 3,500 TCD integrated with an 8 MW COGEN power plant.",
-      "The group is partnering with a Karnataka-based ethanol company holding a 120 KLPD capacity license, targeting onboard completion by July 2023 and commercial operations by November 2023.",
-      "With a total investment of Rs. 550 crore generating 550 youth job opportunities, the sector operates on a forward and backward integration model where sugar and ethanol production complement each other."
+      "The sugar production project involves setting up a state-of-the-art sugar manufacturing facility that will process sugarcane into refined sugar and other by-products such as molasses, bagasse, and ethanol.",
+      "The business aims to cater to both the growing domestic demand for sugar and international export markets.",
+      "By leveraging modern techniques in sugar extraction, renewable energy generation, and waste management, the project will place a strong focus on sustainability and environmental responsibility.",
+      "Our Commitment: To produce high-quality sugar and value-added by-products while promoting sustainability and supporting the local economy.",
+      "Rural Prosperity: We aim to provide a reliable, eco-friendly source of sugar for domestic and international consumers, driving agricultural growth and economic prosperity in rural India.",
+      "Looking Ahead: We aspire to become a leading, environmentally responsible sugar producer in India and globally, adopting cutting-edge technologies to strengthen India's agricultural sector, reduce environmental impact, and deliver quality products that enhance the lives of consumers and stakeholders."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/sugar1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Sugar_1.mp4",
@@ -118,14 +131,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/ev.jpg",
     introTitle: "Automobiles And Electric Vehicles",
     introPoints: [
-      "Aaryans Group has partnered with M/s Exerval Pvt Ltd, Pune to manufacture high-speed two-wheelers and B2B EV two-wheelers, with raw material indigeneity currently at ~80% and active plans to reach 100%.",
-      "Having rolled out EV bikes in February 2022, agreements are signed for technical collaboration to manufacture electric 4-wheelers, commercial vehicles, and buses scheduled for rollout by Q4 2024.",
-      "The group is executing backward integration by establishing production facilities for Batteries and Semiconductors for both captive consumption and external commercial sales/exports."
+      "The project focuses on establishing an electric vehicle (EV) manufacturing business in India, producing electric cars, electric two-wheelers, and other related electric vehicles to meet the growing demand for eco-friendly transportation.",
+      "The business will use state-of-the-art EV production technology, including battery management systems, electric motors, and energy-efficient components.",
+      "The goal is to contribute to India's transition toward sustainable transportation while tapping into the rapidly growing EV market.",
+      "Our Commitment: To lead the Indian automotive industry toward a sustainable future by producing high-quality, energy-efficient electric vehicles.",
+      "Clean Mobility for All: We aim to promote clean energy, reduce carbon emissions, and provide affordable, reliable transportation options for Indian consumers.",
+      "Looking Ahead: We aspire to be one of India's leading electric vehicle manufacturers, recognised for innovation, sustainability, and customer-centric solutions, expanding globally while supporting India's commitment to reducing carbon emissions and the growth of green technologies."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/auto1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Jaggery_1.mp4",
     
-        differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -141,7 +157,6 @@ export const sectorData = {
         text: "Aaryans will be investing a total of Rs. 625 crores and shall generate employment for 700 youths.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/auto3.jpg" // Image with beach wedding
       }
-      
     ]
   },
   "cell-phone": {
@@ -150,6 +165,15 @@ export const sectorData = {
     subtitle: "PHONE",
     description: "Precision electronics manufacturing utilizing robotic SMT lines for next-generation hardware.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/cell.jpg",
+    introTitle: "Cell Phone Manufacturing",
+    introPoints: [
+      "The cell phone manufacturing business involves setting up a facility in India to produce a variety of mobile phones, from budget models to high-end smartphones.",
+      "The goal is to meet growing domestic demand while positioning the company for export opportunities, helping make India a significant global hub for mobile phone manufacturing.",
+      "The business will incorporate state-of-the-art technologies, maintain high-quality production standards, and support the growth of the digital economy.",
+      "Our Commitment: To revolutionise mobile phone manufacturing by creating high-quality, affordable devices that empower consumers worldwide.",
+      "Powering Digital India: We aim to contribute to India's digital transformation and global economic growth with smartphones that combine technology, reliability, and innovation.",
+      "Looking Ahead: We aspire to become India's most trusted and innovative mobile phone manufacturer, known for cutting-edge technology and unmatched customer satisfaction, with a sustainable business model that strengthens local economies, generates employment, and sets new standards for smartphone manufacturing."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/cell_1.mp4"
   },
   "drone-mfg": {
@@ -158,6 +182,15 @@ export const sectorData = {
     subtitle: "MFG",
     description: "Aerospace engineering specializing in UAV systems for industrial and agricultural applications.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/drone.jpg",
+    introTitle: "Drone Manufacturing",
+    introPoints: [
+      "The proposed drone manufacturing project aims to establish a state-of-the-art facility in India for designing and producing drones for agriculture, surveillance, logistics, defence, and infrastructure inspection.",
+      "With the global drone market expanding rapidly, the project will supply high-quality, cost-effective, and technologically advanced drones to domestic and international markets.",
+      "The business will incorporate cutting-edge technologies such as artificial intelligence (AI), GPS navigation, and automation systems to meet evolving industry needs.",
+      "Our Commitment: To lead the drone manufacturing industry in India and globally with innovative, high-quality, and affordable drone solutions that enhance operational efficiency across industries.",
+      "Value Through Innovation: We deliver value through continuous innovation, customer satisfaction, and environmental sustainability.",
+      "Looking Ahead: We aspire to become a global leader in drone manufacturing, recognised for cutting-edge technology, exceptional customer service, and sustainable practices, revolutionising industries such as agriculture, logistics, and surveillance to drive societal progress and economic development."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Drone_1.mp4"
   },
 "solar-panels": {
@@ -191,9 +224,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/steel.jpg",
     introTitle: "Steel (Metal) Manufacturing",
     introPoints: [
-      "Aaryans Group is establishing state-of-the-art metal manufacturing plants in Maharashtra and near Kolkata, backed by a combined total investment of Rs. 9,000 Crores.",
-      "The core project allocates Rs. 5,000 Crores toward world-class steel processing facilities, while an additional Rs. 4,000 Crores is dedicated specifically to Titanium metal production for international markets.",
-      "This massive industrial expansion will generate over 3,000 direct employment opportunities for local talent across both regions."
+      "The steel and metal manufacturing business is focused on producing high-quality steel, metal alloys, and aluminium products for industries such as automotive, construction, infrastructure, and engineering.",
+      "The primary goal of this business is to meet the growing demand for steel and metals in India and internationally, while adopting eco-friendly manufacturing processes.",
+      "The business will produce a diverse range of products, including hot-rolled, cold-rolled, and specialty steel, as well as high-end alloys and aluminium sheets.",
+      "Our Commitment: To lead the steel and metal manufacturing industry by providing top-quality, innovative products that meet the needs of industries such as construction, automotive, and infrastructure.",
+      "Driving Growth: We aim to contribute to India's industrial growth by focusing on sustainable practices and operational excellence, and by creating value for customers, employees, and shareholders.",
+      "Looking Ahead: We aspire to become a globally recognised steel and metal manufacturing business that drives industrial advancement through innovation, sustainability, and quality, and to be the preferred supplier in domestic and international markets, fostering long-term relationships with clients, employees, and communities."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/steelmetal1.jpg",
     introCards: [
@@ -215,12 +251,21 @@ export const sectorData = {
     ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Steel_1.mp4"
   },
-  "solar-cell": {
+    "solar-cell": {
     tag: "Manufacturing Sector",
     title: "SOLAR",
     subtitle: "CELL",
     description: "Specialized manufacturing of high-efficiency silicon wafers and crystalline solar cells for next-generation renewable energy.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/solarcell.jpg",
+    introTitle: "Solar Cell Production",
+    introPoints: [
+      "The solar cell production business focuses on manufacturing photovoltaic (PV) cells, which convert solar energy into electrical energy.",
+      "With India's commitment to renewable energy and the government's focus on promoting sustainable energy solutions, the solar cell industry presents a significant business opportunity.",
+      "The aim is to develop a scalable and efficient production line for solar cells, addressing the growing demand for renewable energy in both domestic and international markets.",
+      "Our Commitment: To contribute to India's transition to clean and sustainable energy by producing high-quality solar cells that deliver affordable, reliable, and renewable energy solutions in India and around the world.",
+      "Building an Ecosystem: We aim to create a self-sustaining ecosystem for solar energy production and consumption.",
+      "Looking Ahead: We aspire to become a leading global solar cell manufacturer, pioneering innovative solar technologies that help mitigate climate change, reduce India's reliance on fossil fuels, and make sustainable energy accessible to every individual, household, and industry."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Solarcell_1.mp4"
   },
   "electrolyzers-for-hydrogen-fuel": {
@@ -228,7 +273,16 @@ export const sectorData = {
     title: "ELECTROLYZERS",
     subtitle: "FOR HYDROGEN",
     description: "Advanced manufacturing of PEM and Alkaline electrolyzers to drive the global green hydrogen revolution.",
-    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/electrolyzer.jpg", 
+    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/electrolyzer.jpg",
+    introTitle: "Electrolyzers For Hydrogen Fuel",
+    introPoints: [
+      "The Electrolyzers Manufacturing Project focuses on producing electrolyzers for hydrogen fuel generation. Electrolyzers use electricity to split water into hydrogen and oxygen, making them a key component in green hydrogen production.",
+      "The project aims to meet the growing demand for sustainable energy by producing high-efficiency electrolyzers that are vital to the transition towards clean energy solutions.",
+      "The business model centres on manufacturing, installing, and servicing electrolyzers across industries including transportation, power generation, and industrial applications.",
+      "Our Commitment: To drive the global transition to a sustainable energy future by producing advanced electrolyzers that enable efficient green hydrogen production.",
+      "Cleaner Industries: We deliver reliable, cost-effective hydrogen solutions that empower industries to reduce their carbon footprint.",
+      "Looking Ahead: We aspire to be a leader in electrolyzer manufacturing, playing a pivotal role in India's and the world's transition to a hydrogen-based economy while creating long-lasting value for our stakeholders through economic growth and environmental sustainability."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Electrolyzer_1.mp4"
   },
 "ready-made-garments": {
@@ -263,15 +317,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/chemical.jpg",
     introTitle: "Chemical Industry",
     introPoints: [
-      "Aaryans Group has collaborated with key technology partners from Taiwan and Germany to establish a high-tech ethanol manufacturing facility in Maharashtra focused on chemical purity and quality.",
-      "The venture leverages central ministry mandates requiring a 20% ethanol blend in petroleum to meet rising domestic industrial and fuel demand.",
-      "The group has also reached an agreement with an existing Bengaluru-based sugar and ethanol plant to expand its manufacturing capacity to 120 KLPD."
+      "The chemical industry encompasses the manufacturing of chemicals and related products for applications including pharmaceuticals, fertilisers, plastics, paints, and more.",
+      "The project involves establishing a state-of-the-art chemical plant that produces high-demand products for domestic and international markets.",
+      "The business will focus on sustainable production processes, innovation, and strict adherence to industry standards to meet the growing demand for chemical products.",
+      "Our Commitment: To produce high-quality, sustainable chemical products that meet the growing needs of industries while prioritising safety, environmental responsibility, and innovation.",
+      "Responsible Leadership: We aim to be a leader in the chemical industry, known for ethical business practices, customer satisfaction, and continuous improvement.",
+      "Looking Ahead: We aspire to become one of India's top chemical manufacturers and a significant contributor to the global chemical market, leading in sustainable practices and developing technologies that improve product quality, reduce environmental impact, and create long-term value for stakeholders."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/chemicalindustry1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Chemical_1.mp4",
-  
     
-     differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -286,9 +342,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/petrolum.jpg",
     introTitle: "Petroleum Industry",
     introPoints: [
-      "Aaryans Group is expanding into the petroleum retail sector by building a nationwide chain of modern petrol pumps and gas stations.",
-      "Initial operations involve acquiring 3 prime locations with land rights to modernize them into multi-service energy hubs.",
-      "Each transformed location will feature fuel dispensers (petrol/diesel/CNG), EV charging stations, food courts, and dedicated kids' recreational amenities."
+      "This project aims to establish a comprehensive and sustainable petroleum business spanning exploration, refining, distribution, and retailing of petroleum products.",
+      "The business will focus on producing crude oil, natural gas, and refined products such as gasoline, diesel, jet fuel, LPG, and lubricants.",
+      "This initiative will strengthen India's energy security while integrating eco-friendly technologies to minimise its environmental footprint.",
+      "Our Commitment: To provide high-quality, sustainable petroleum products that contribute to India's energy security while supporting the country's development and environmental goals.",
+      "Value for All: We aim to be a leader in the energy sector, offering affordable fuel solutions and creating lasting value for all stakeholders.",
+      "Looking Ahead: We aspire to transform India's energy landscape by establishing a state-of-the-art petroleum business that integrates the latest technology and sustainability practices, reducing reliance on imported energy and boosting local production capacity."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/petrol1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Petrolium_1.mp4",
@@ -320,6 +379,15 @@ export const sectorData = {
     subtitle: "STORAGE",
     description: "Utility-scale energy storage systems (BESS) and grid stabilization technologies to support renewable distribution.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/power.jpg",
+    introTitle: "Power Storage Solutions",
+    introPoints: [
+      "The Power Storage Solutions manufacturing and services business provides innovative energy storage products and services that enable the efficient use of energy across industries, homes, and commercial establishments.",
+      "Our core product line includes advanced battery storage systems, energy management solutions, and services for installation, maintenance, and optimisation.",
+      "These solutions help reduce energy costs, improve energy reliability, and support sustainability goals by making the most of renewable sources such as solar and wind.",
+      "Our Commitment: To provide cutting-edge power storage solutions that enable a sustainable energy future.",
+      "Empowering Customers: We deliver reliable, cost-effective, and environmentally friendly energy storage systems that support the adoption of renewable energy and help reduce global carbon footprints.",
+      "Looking Ahead: We aspire to become a leader in power storage solutions in India and globally, driving the transition to cleaner energy with innovative products and services that enhance storage capabilities, reduce dependence on fossil fuels, and build a more resilient and sustainable energy ecosystem."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Power_1.mp4"
   },
 
@@ -330,6 +398,15 @@ export const sectorData = {
     subtitle: "MINING",
     description: "Operating high-density data centers powered by renewable energy for blockchain and decentralized computing.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/crypto.jpg",
+    introTitle: "Cryptocurrency Mining",
+    introPoints: [
+      "Cryptocurrency mining is the process of validating and verifying transactions on a decentralised network by solving complex mathematical problems with computational power, securing the network in the process.",
+      "In return for this work, miners are rewarded with cryptocurrencies such as Bitcoin and Ethereum.",
+      "The business involves setting up high-performance computing systems known as mining rigs, where hardware such as GPUs and ASICs work together to mine cryptocurrency, an attractive opportunity given the growing popularity and value of digital assets.",
+      "Our Commitment: To become a leading player in India's cryptocurrency mining industry by harnessing cutting-edge technology and innovative solutions.",
+      "Sustainable Growth: We aim to build a sustainable and profitable mining operation that contributes to the global cryptocurrency ecosystem while strengthening India's technological infrastructure and creating job opportunities.",
+      "Looking Ahead: We aspire to establish cryptocurrency mining as a key contributor to India's digital economy, adopting eco-friendly mining solutions and transparent, high-performance systems to drive growth in the crypto industry, foster technological advancement, and lead the way toward decentralised financial systems."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Cryptocurrency_1.mp4"
   },
   "heavy-metal": {
@@ -373,6 +450,15 @@ export const sectorData = {
     subtitle: "ELEMENTS",
     description: "Specialized mining of Gold, Platinum, and Rare Earth Elements critical for advanced electronics and aerospace.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/precious.jpg",
+    introTitle: "Precious Elements",
+    introPoints: [
+      "The project focuses on the mining and production of precious elements such as Silicon, Titanium, and other rare earth minerals, which are crucial for industries including electronics, aerospace, energy, and defence.",
+      "The mining process involves extracting valuable ores, refining them, and producing high-purity elements for both domestic consumption and international export.",
+      "The business aims to meet the rising demand for these essential materials while promoting sustainable mining practices.",
+      "Our Commitment: To become a leading provider of high-quality precious elements like Silicon and Titanium, contributing to technological advancement and industrial growth in India.",
+      "Sustainable Growth: We adopt sustainable practices, support the socio-economic development of local communities, and help strengthen India's position as a global player in the precious metals sector.",
+      "Looking Ahead: We aspire to revolutionise India's mining industry by producing high-quality, sustainable materials that fuel technological innovation and industrial progress worldwide, becoming a top-tier supplier of rare earth elements built on ethical mining, economic growth, and value for all stakeholders."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Precious_1.mp4"
   },
   "refinery": {
@@ -381,6 +467,15 @@ export const sectorData = {
     subtitle: "PLANTS",
     description: "State-of-the-art smelting and purification facilities processing raw ores into industrial-grade metals.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/refinery.jpg",
+    introTitle: "Precious Metal Refinery",
+    introPoints: [
+      "The Precious Metal Refinery (PMR) project focuses on setting up a modern facility for refining precious metals such as gold, silver, platinum, and palladium.",
+      "The goal is to provide high-purity refined metals for industries such as jewellery, electronics, and investment.",
+      "The refinery will source raw materials from both local and international suppliers, with a strong emphasis on environmentally sustainable practices through recycling and efficient processing technologies.",
+      "Our Commitment: To establish a world-class precious metal refining facility that offers sustainable, high-quality solutions for the global market.",
+      "Global Supply Chain: We aim to play a pivotal role in the global supply of precious metals while supporting India's economic growth through industrial advancement and superior products.",
+      "Looking Ahead: We aspire to become a leader in precious metal refining by setting new standards of excellence in technology, sustainability, and customer service, building a globally recognised business synonymous with trust, innovation, and environmental responsibility."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/PreciousMetal_1.mp4"
   },
 
@@ -393,15 +488,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/biofuel.jpg",
     introTitle: "Bio Fuel Generation",
     introPoints: [
-      "Aaryans Group actively harnesses biofuel energy as an accessible, eco-friendly solution for everyday power and fuel needs derived from plant and food waste.",
-      "The conversion process utilizes simplified, user-friendly techniques powered by indigenous machinery and technology.",
-      "Initial operations focus on establishing processing plants in Maharashtra and Rajasthan, supported by completed technical partnerships with established biofuel manufacturers."
+      "The biofuel generation project produces renewable energy from organic materials such as agricultural waste, food waste, algae, and animal fats, primarily in the form of bioethanol, biodiesel, and biogas.",
+      "Biofuels serve as a sustainable, cleaner alternative to traditional fossil fuels, reducing environmental pollution and dependence on imported oil.",
+      "The project aims to establish a biofuel production facility focused on both sustainability and profitability, contributing to India's renewable energy goals.",
+      "Our Commitment: To support India's transition to a sustainable energy future with high-quality biofuels that reduce reliance on fossil fuels and lower greenhouse gas emissions.",
+      "Empowering Rural India: We promote rural development through the efficient use of agricultural waste, turning farm residue into a valuable energy resource.",
+      "Looking Ahead: We aspire to become a market leader in India's renewable energy sector by harnessing waste biomass and other renewable sources to produce biofuels, supporting India's energy independence, environmental sustainability, and rural economic growth."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/biofuel1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Biofuel_1.mp4",
   
-  
-        differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -413,7 +510,6 @@ export const sectorData = {
         text: "We will invest a whooping 110 crores in this vertical and shall operate in Maharashtra and Rajasthan in the initial phase. We already have a technical collboration on this in place and shall generate employment to the tune of 300 numbers for the youth. We will impart training and necessary education to make the youth of the viciny capable and able to perform the duties from time to time. Most of the resources like power, etc will be inhouse through the other business verticals of Aaryan group, as a whole.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/biofuel2.jpg" // Image with hikers
       }
-     
     ]
   },
   "cng-generation": {
@@ -448,13 +544,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hydrogen.jpg",
     introTitle: "Hydrogen Fuel",
     introPoints: [
-      "Aaryans Group has joined global research efforts in green energy by developing in-house technical capabilities and strategic partnerships to manufacture Green Hydrogen.",
-      "Recognizing the spectrum of hydrogen forms (including Blue and Gray), the group specifically targets Green Hydrogen as the premier non-polluting fuel for long-term sustainability."
+      "Hydrogen fuel is emerging as a sustainable energy source, gaining prominence for its potential to replace traditional fossil fuels.",
+      "This project focuses on the development, production, and distribution of green hydrogen, produced through water electrolysis powered by renewable energy sources such as solar and wind.",
+      "The hydrogen will serve industries including transportation (hydrogen fuel cell vehicles), power generation, and industrial feedstock, supported by dedicated production plants, fuel cell research, and distribution networks.",
+      "In the longer term, the aim is to integrate hydrogen into India's energy mix, reducing dependence on conventional fossil fuels and addressing environmental concerns related to carbon emissions.",
+      "Our Commitment: To create a sustainable and scalable hydrogen economy in India by producing green hydrogen for clean energy, reducing the nation's dependence on fossil fuels, lowering carbon emissions, and contributing to global climate goals.",
+      "Looking Ahead: We aspire to lead the transformation of India's energy sector by pioneering the hydrogen fuel industry, making hydrogen a mainstream energy source that is accessible, affordable, and environmentally friendly, and helping India become a global leader in clean energy innovation."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hydrogenfuel1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Hydrogen_1.mp4",
     
-     futureTitle: "FUTURE PROSPECTS FOR AARYANS",
+    futureTitle: "FUTURE PROSPECTS FOR AARYANS",
     futureProspects: [
       {
         text: "Aaryans is endeavouring in setting up tourist destination spots by constructing resorts and hotels through its hospitality arm and also provide lodging and boarding facilities through the hospitality segment of Aaryans. Even the aviation sector of Aaryans will play a vital role on the whole where in all these 3 verticals will be moving hand-in-hand for growth and expantion. We shall also provide tours for national and international destinations and a tailor made tour plan can also be pened down as per client needs and requirement.",
@@ -486,13 +586,16 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/solar-energy.jpg",
     introTitle: "Solar Energy",
     introPoints: [
-      "Aaryans Group has established an Israeli technical collaboration for renewable power projects spanning Maharashtra, Goa, Rajasthan, Assam, and Telangana, while signing an MOU for a waste recycling power plant in Pune and negotiating the acquisition of a 100 MW solar plant in Tamil Nadu.",
-      "Manufacturing facilities for solar cells are targeted for operational deployment in Hyderabad and Jaipur, positioning solar and biopower as core organizational competencies.",
-      "The group is launching a dedicated Green Power R&D wing to discover alternative energy sources and advance environmental sustainability."
+      "Solar energy refers to the conversion of sunlight into usable electricity through photovoltaic cells or concentrated solar power (CSP).",
+      "The solar energy industry is growing rapidly, particularly in India, where abundant year-round sunlight makes it possible to generate clean, sustainable energy and advance the nation's renewable energy goals.",
+      "The business focuses on the installation, maintenance, and operation of solar power systems, providing affordable and eco-friendly electricity to both commercial and residential clients.",
+      "Our Commitment: To become a leading provider of sustainable solar energy solutions in India, reducing carbon footprints while delivering affordable and efficient renewable energy to all.",
+      "Clean Energy Goals: We aim to help India achieve its renewable energy targets and promote cleaner alternatives to fossil fuels.",
+      "Looking Ahead: We aspire to build a clean energy future as a prominent player in India's solar industry, enhancing energy independence, reducing environmental impact, fostering economic growth, and empowering individuals and businesses to harness solar energy for the nation's energy sustainability."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/greenenergy.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Solar_1.mp4",
-     differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -507,13 +610,16 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/thermal.jpg",
     introTitle: "Thermal Solar Power",
     introPoints: [
-      "Aaryans is investing Rs. 3,500 crores in the solar power sector to establish a flagship 1 GW solar power plant in Maharashtra with state and central government support, creating 1,000 employment opportunities.",
-      "The facility will manufacture solar panels and solar cells using advanced TOPCON technology for both domestic and global distribution.",
-      "The operation leverages internal raw materials like silicon for cost efficiency, bolstered by strategic technical collaborations with Israeli and Korean partners."
+      "The Thermal Solar Power business harnesses solar energy to generate heat, which is then converted into electricity through solar thermal systems.",
+      "Unlike photovoltaic (PV) solar systems that directly convert sunlight into electricity, solar thermal technology uses mirrors or lenses to concentrate sunlight, generating heat that produces steam to drive turbines.",
+      "This business is crucial for sustainable energy production, offering a renewable alternative to conventional fossil fuels and contributing to a reduced carbon footprint.",
+      "The project aims to develop large-scale solar thermal plants that generate clean energy, meet India's growing energy demand, reduce dependence on fossil fuels, promote cleaner air, and lower greenhouse gas emissions, in line with the nation's commitment to renewable energy.",
+      "Our Commitment: To lead the field of sustainable energy by providing reliable and clean energy solutions through solar thermal power generation, contributing to the fight against climate change, improving energy security, and offering affordable energy solutions for both urban and rural India.",
+      "Looking Ahead: We aspire to expand India's renewable energy footprint and make solar thermal power a cornerstone of the country's energy future, building a cleaner, more sustainable world powered by abundant renewable resources, with India at the forefront of the global transition to green energy."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/solarpower0.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/SolarPower_1.mp4",
-     differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -522,15 +628,18 @@ export const sectorData = {
   },
   "waste-management-for-power-generation": {
     tag: "Power Generation",
-    title: "WASTE TO",
+    title: "WASTE ",
     subtitle: "ENERGY",
     description: "Transforming municipal waste into steam and electricity through controlled incineration and filtration.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/waste-power.jpg",
     introTitle: "Waste To Energy",
     introPoints: [
-      "The waste-to-energy sector represents a high-potential market addressing urban waste management while producing sustainable power.",
-      "This initiative aligns with growing societal shifts toward environmental sustainability and regular recreational energy balance.",
-      "The division focuses on turning municipal and industrial waste streams into renewable grid power."
+      "Waste management for power generation involves converting various types of waste, such as municipal solid waste, agricultural residue, and industrial waste, into energy in the form of electricity, heat, or biofuels, depending on the technology used.",
+      "The business focuses on establishing waste-to-energy plants that contribute to sustainable energy production while addressing waste disposal challenges.",
+      "The project aims to improve energy security, reduce greenhouse gas emissions, and promote waste recycling and management practices.",
+      "Our Commitment: To provide sustainable energy solutions by converting waste into power, reducing environmental pollution, promoting circular economy practices, and contributing to India's energy security.",
+      "Empowering Communities: We aim to help communities manage waste effectively and transition toward cleaner, renewable energy sources.",
+      "Looking Ahead: We aspire to become a leader in waste-to-energy solutions, creating a cleaner, greener, and more energy-efficient future for India by supporting the country's transition to renewable energy and providing innovative waste management solutions that improve both environmental and economic sustainability."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/waste1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Waste_1.mp4",
@@ -562,6 +671,15 @@ export const sectorData = {
     subtitle: "STORAGE SYSTEMS",
     description: "Developing specialized storage, pipeline networks, and refueling infrastructure for the global hydrogen economy.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hydrogen-infras.jpg",
+    introTitle: "Hydrogen Fuel Transportation And Storage Systems",
+    introPoints: [
+      "The project involves developing hydrogen fuel transportation and storage systems to create an efficient, clean, and sustainable fuel delivery and storage infrastructure.",
+      "Hydrogen is emerging as a key alternative to fossil fuels thanks to its environmental benefits, especially in transportation, power generation, and industrial applications.",
+      "The business will focus on the production, transportation, and safe storage of hydrogen, using state-of-the-art technologies to build a sustainable energy ecosystem.",
+      "Our Commitment: To revolutionise energy transportation by providing hydrogen as a clean, sustainable fuel alternative.",
+      "Greener Transport: We aim to establish a comprehensive hydrogen infrastructure, reduce the carbon footprint of transportation, and accelerate India's transition to green energy.",
+      "Looking Ahead: We aspire to become a global leader in hydrogen fuel transportation and storage, supporting India's shift to clean energy and providing affordable, accessible, and safe hydrogen solutions that drive economic growth and environmental sustainability."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/HydrogenFuel_1.mp4"
   },
   "infrastructure-dept": {
@@ -570,6 +688,15 @@ export const sectorData = {
     subtitle: "DEPT",
     description: "Managing large-scale civil engineering projects, from smart highways to sustainable urban planning.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/infra-dept.jpg",
+    introTitle: "Infrastructure Department",
+    introPoints: [
+      "The infrastructure department is engaged in large-scale development and construction projects aimed at strengthening the country's physical and technological framework.",
+      "The project focuses on building roads, bridges, airports, railways, urban infrastructure, smart cities, renewable energy, and other critical components that support the nation's socio-economic growth.",
+      "The business operates through both public and private partnerships, integrating advanced technology to build sustainable, innovative, and resilient infrastructure.",
+      "Our Commitment: To deliver world-class infrastructure solutions that enhance the quality of life for the citizens of India.",
+      "Building the Nation: We drive sustainable growth by applying advanced technologies and innovative approaches to pressing infrastructure challenges, contributing to the nation's long-term development through reliable, scalable, and eco-friendly infrastructure.",
+      "Looking Ahead: We aspire to become the leading infrastructure developer and service provider, setting new benchmarks for quality, safety, and sustainability, and transforming India's infrastructure into a modern, technologically advanced, and resilient ecosystem that fosters economic growth, enhances connectivity, and improves the standard of living."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Infrastructure_1.mp4"
   },
  "real-estate": {
@@ -580,9 +707,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/real-estate.jpg",
     introTitle: "Real Estate",
     introPoints: [
-      "Aaryans Group is expanding into real estate redevelopment projects across Mumbai and Pune, anchored by a flagship 150-acre affordable township project in New Delhi.",
-      "The group focuses on affordable housing initiatives aligned with national programs like Pradhan Mantri Awas Yojana, supported by industry drivers such as SEBI-approved REITs and the Government's Rs. 25,000 Crore Alternative Investment Fund.",
-      "Backed by an expert team, machinery, and administrative infrastructure, Aaryans is entering national infrastructure development with plans to model a signature Smart City and Smart Village."
+      "The real estate business revolves around the development, acquisition, sale, and leasing of residential, commercial, and industrial properties.",
+      "The proposed project focuses on creating sustainable, value-driven real estate solutions to meet the growing demand for residential and commercial properties in urban India.",
+      "With a focus on both construction and investment, the project will provide high-quality living and working spaces while generating returns through property appreciation, rental income, and long-term investments.",
+      "Our Commitment: To become a leading real estate developer offering innovative, sustainable, and high-quality properties that cater to the evolving needs of urban India.",
+      "Shared Value: We ensure profitability for our investors while contributing positively to the community and the economy.",
+      "Looking Ahead: We aspire to build a legacy of trust and excellence by transforming the way people live and work through eco-friendly, sustainable, and technologically advanced developments, and to be recognised as a pioneer in futuristic real estate solutions that enrich lives."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/real1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Transforming_1.mp4",
@@ -607,13 +737,12 @@ export const sectorData = {
         text: "SMART VILLAGE:- This will be a so called MODERN VILLAGE which will have all the add ons of a village but on a polished way by means of green energy source, organic farming through the vertical of Aaryans group on the whole. We will be teaching modern ways and methods of farming with mechanized applications to the local farmers and generate more production of crops and fruits. We shall also explore other ways and means to control climatic temperature apart from the green house concept and our team is already on the job for the same.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/real4.jpg" // Image with beach wedding
       },
-       {
+      {
         text: "We shall also make it a point to educate the children of the village to create a new future India, as we believe there are hidden talents in the villages which are yet to be explored and nurtured.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/real5.jpg" // Image with beach wedding
       }
     ]
   },
-
   // --- TOURISM SECTOR (NEW) ---
   "amusement-park-and-water-park": {
     tag: "Tourism Sector",
@@ -629,6 +758,15 @@ export const sectorData = {
     subtitle: "TOURISM",
     description: "Promoting regional heritage and eco-tourism destinations to support local economies and culture.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/local-tour.jpg",
+    introTitle: "Local Tourism",
+    introPoints: [
+      "The local tourism business focuses on promoting tourism within specific regions and localities across India.",
+      "The project aims to create enriching travel experiences by giving domestic travellers access to under-explored and lesser-known destinations, with unique cultural, historical, and natural experiences.",
+      "The business will focus on short trips, weekend getaways, and local tours, along with value-added services such as transportation, guided tours, food tours, and cultural activities.",
+      "Our Commitment: To provide accessible, affordable, and culturally enriching local travel experiences to domestic tourists.",
+      "Hidden Gems: We highlight India's lesser-known treasures while ensuring responsible tourism, community involvement, and sustainable development.",
+      "Looking Ahead: We aspire to become India's leading local tourism brand, offering diverse, curated experiences that reveal the authentic beauty and culture of our own country, while promoting sustainable tourism, raising awareness of lesser-known destinations, and boosting regional economic growth."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/LocalTour_1.mp4"
   },
   "museums": {
@@ -661,6 +799,15 @@ export const sectorData = {
     subtitle: "TOURISM",
     description: "Exclusive sub-surface hospitality and marine life observation modules with zero ecological impact.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/underwater.jpg",
+    introTitle: "Submarine Underwater Tourism",
+    introPoints: [
+      "The Submarine Underwater Tourism Project is a novel and innovative tourism business offering underwater experiences through specially designed submarines.",
+      "It gives tourists the unique opportunity to explore marine life, coral reefs, and other underwater ecosystems without the need for diving skills.",
+      "Operating in coastal regions, the submarines offer a safe and comfortable tour beneath the sea, adding a new dimension to the tourism industry for adventure and nature enthusiasts.",
+      "Our Commitment: To revolutionise the tourism industry by offering a unique and sustainable underwater experience that is safe, educational, and thrilling.",
+      "Explore & Protect: We showcase the beauty of the marine ecosystem while raising awareness about the importance of its conservation.",
+      "Looking Ahead: We aspire to become the leading provider of underwater tourism experiences in India and around the world, giving people a safe, eco-friendly, and enriching way to explore the wonders beneath the sea while promoting sustainable tourism and marine conservation."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Underwater_1.mp4"
   },
   "tourism-industry-and-services": {
@@ -671,9 +818,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/tour-services.jpg",
     introTitle: "Tourism Industry",
     introPoints: [
-      "The tourism and hospitality sector presents high growth potential as demand increases for leisure, wellness, and recreational getaways.",
-      "Aaryans Group focuses on delivering comprehensive travel logistics, luxury hospitality experiences, and curated leisure services.",
-      "Operations aim to cater to both domestic and international travelers seeking premium recreation and leisure escapes."
+      "The tourism industry is one of the world's largest and fastest-growing sectors, comprising travel, accommodation, food services, transportation, and entertainment services for both leisure and business purposes.",
+      "This project involves developing a sustainable and inclusive tourism business that promotes India's rich culture, heritage, and natural beauty to both domestic and international tourists.",
+      "The business will focus on curated travel experiences, ecotourism, adventure tourism, and cultural heritage tourism, while creating employment opportunities and contributing to India's economic growth.",
+      "Our Commitment: To create a sustainable, world-class tourism experience that showcases the diverse beauty of India while contributing positively to local communities and the economy.",
+      "Traveller First: We aim to offer every tourist a safe, enjoyable, and unforgettable travel experience, while prioritising environmental sustainability and cultural preservation.",
+      "Looking Ahead: We aspire to become a leading player in the Indian tourism industry, recognised for innovation, customer satisfaction, and sustainability, positioning India as a premier global travel destination that offers seamless, diverse experiences and fosters responsible tourism."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/tourismindustry1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/TourServices_1.mp4",
@@ -707,6 +857,15 @@ export const sectorData = {
     subtitle: "UNIVERSITY",
     description: "A premier institution for pilot training, ground staff management, and aerospace administration with state-of-the-art flight simulators.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/aviation-edu.jpg",
+    introTitle: "Aviation Education And Administration University",
+    introPoints: [
+      "The Aviation Education and Administration University (AEAU) is a specialised institution providing world-class training and education in the aviation sector.",
+      "The university will offer programs in aviation management, air traffic control, aircraft maintenance engineering, airport operations, and aviation safety.",
+      "It will prepare students for a wide range of roles in one of the world's fastest-growing industries, while offering research and consultancy services that bridge academia and real-world aviation practice.",
+      "Our Commitment: To create a premier educational institution that offers cutting-edge aviation education, empowering the next generation of aviation leaders.",
+      "Theory Meets Practice: We provide holistic training that combines theory with practical experience to produce highly skilled professionals for the aviation sector.",
+      "Looking Ahead: We aspire to be recognised as a leading global provider of aviation education, research, and training, shaping the future of the industry through innovative solutions, world-class education, and an inclusive, sustainable aviation workforce."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/AviationEdu_1.mp4"
   },
   "broadcasting-engineering-education": {
@@ -715,6 +874,15 @@ export const sectorData = {
     subtitle: "ENGINEERING",
     description: "Specialized technical training in signal processing, live production hardware, and digital media transmission technologies.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/broadcast-edu.jpg",
+    introTitle: "Broadcasting Engineering Education",
+    introPoints: [
+      "This project focuses on establishing an educational institute dedicated to broadcasting engineering, offering courses and training in broadcasting technologies, audio-visual systems, digital media, satellite communication, and media production.",
+      "The institute aims to bridge the skills gap in India's media and broadcasting industry, giving students the technical skills to excel in a rapidly evolving sector.",
+      "Combining theoretical knowledge with hands-on practical training, it will prepare students for careers in broadcasting engineering, content creation, and media technology.",
+      "Our Commitment: To empower the next generation of media professionals through comprehensive, industry-relevant education and hands-on training in broadcasting engineering.",
+      "Industry-Ready Skills: We equip students with the technical expertise needed to thrive in the global media industry, driving innovation and excellence in broadcasting technology.",
+      "Looking Ahead: We aspire to be recognised as India's leading institution for broadcasting engineering, preparing students to lead in the rapidly changing global media landscape and strengthening India's broadcasting industry by fostering talent, creativity, and technological expertise."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/BroadcastEdu_1.mp4"
   },
   "education-sector-practical-knowledge-based": {
@@ -725,9 +893,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/practical-edu.jpg",
     introTitle: "Education Sector (Practical Knowledge-Based)",
     introPoints: [
-      "The education services sector encompasses public and private institutionsâ€”including schools, colleges, universities, and specialized training centersâ€”focused on delivering both theoretical knowledge and vocational expertise.",
-      "The Indian education market was estimated at USD 91.7 billion in FY19 and projected to reach USD 101.1 billion by FY2024.",
-      "With over 39,931 colleges, 993 universities, and 37.4 million higher education enrollments recorded in FY2019, the sector provides a massive foundation for practical and industry-aligned skill acquisition."
+      "This project aims to revolutionise the education sector in India through a knowledge-based learning approach focused on practical skills development for students at all levels.",
+      "The business model centres on a platform for personalised, hands-on learning experiences designed to bridge the gap between theoretical knowledge and practical application.",
+      "Students will gain real-world experience through internships, mentorships, and industry-specific training programs that enhance their employability.",
+      "Our Commitment: To empower students with the practical knowledge and skills required for success in the modern workforce.",
+      "Job-Ready Students: We bridge the gap between academic learning and industry requirements, ensuring students are job-ready, confident, and capable of contributing meaningfully to the economy.",
+      "Looking Ahead: We aspire to become a leading provider of practical, knowledge-based education in India and globally, building a future where every student can access quality, skill-oriented education that opens doors to sustainable careers, and expanding to new countries to create a global footprint in education."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/education1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/PracticalEdu_1.mp4",
@@ -741,7 +912,7 @@ export const sectorData = {
     futureTitle: "FUTURE PROSPECTS FOR AARYANS",
     futureProspects: [
       {
-        text: "Presently School fees are touching the skies and are more of a burden than education. Our vision is to make education available at low cost. Our aim is to make education accessible to masses and should be available for all under right to education. We have desired and designed the education structure on the basis of Gurukul style of ancient teaching which does not only teach academics but also teaches human values to the pupils. This school shall be affiliated to the existing board of education of the city or state and we aim to make it a dream come true for every child. We will be investing around Rs. 200 crores and shall open employment for 250 people. We also look forward to make the text books and other study material available to all through our own printing segment and also at affordable and reasonable rates",
+        text: "Presently School fees are touching the skies and are more of a burden than education. Our vision is to make education available at low cost. Our aim is to make education accessible to masses and should be available for all under right to education. We have desired and designed the education structure on the basis of Gurukul style of ancient teaching which does not only teach academics but also teaches human values to the pupils. This school shall be affiliated to the existing board of education of the city or state and we aim to make it a dream come true for every child. We will be investing around Rs. 200 crores and shall open employment for 250 people. We also look forward to make the text books and other study material available to all through our own printing segment and also at affordable and reasonable rates.",
         image: "/images/" // Image with hikers
       }
     ]
@@ -752,6 +923,15 @@ export const sectorData = {
     subtitle: "EDUCATION",
     description: "Empowering the next generation with AI, machine learning, and robotic engineering labs for industrial automation.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/robotics-edu.jpg",
+    introTitle: "Robotics",
+    introPoints: [
+      "The robotics business focuses on the development, production, and implementation of advanced robotic systems designed to automate tasks across various industries.",
+      "These systems include industrial robots, medical robots, logistics automation robots, agricultural robots, and consumer robots.",
+      "The business seeks to revolutionise traditional industries by enhancing productivity, improving precision, and creating cost-effective solutions for everyday tasks.",
+      "Our robots are built on artificial intelligence, machine learning, and precision engineering, ensuring they adapt to different environments and industries.",
+      "Our Commitment: To be at the forefront of India's robotics revolution, creating innovative, reliable, and cost-effective robotic solutions that address real-world challenges and help businesses increase productivity, enhance safety, and improve operational efficiency through advanced automation.",
+      "Looking Ahead: We aspire to become a global leader in the robotics industry by delivering intelligent, scalable automation solutions, contributing to India's economic growth, supporting the digital transformation of industries, and creating a sustainable future through the widespread adoption of robotics and AI-driven technologies."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/RoboticsEdu_1.mp4"
   },
   "sport-university": {
@@ -760,6 +940,15 @@ export const sectorData = {
     subtitle: "UNIVERSITY",
     description: "Comprehensive athletic development combining sports science, nutrition, and professional coaching for elite global performance.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/sport-uni.jpg",
+    introTitle: "Sport University",
+    introPoints: [
+      "The Sport University Project aims to establish a world-class educational institution in India specialising in sports education, management, and science.",
+      "The university will offer academic programs, research opportunities, and training for athletes and sports professionals, bridging the gap between sports and academics.",
+      "It will focus on developing young talent and enhancing India's global presence in the sports arena by producing sports scientists, coaches, physiotherapists, and managers.",
+      "Our Commitment: To foster excellence in sports education and empower Indian youth with the knowledge, skills, and opportunities needed to excel in sports and sports-related professions.",
+      "Building Champions: We aim to cultivate future athletes, coaches, and leaders who can contribute to India's sporting success on the global stage.",
+      "Looking Ahead: We aspire to become India's leading institution in sports education, recognised globally for developing sports and sports professionals, and to build a sports ecosystem that nurtures both the academic and athletic potential of every individual."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/SportUni_1.mp4"
   },
   // --- HEALTHCARE SECTOR ---
@@ -771,9 +960,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/multi-speciality.jpg",
     introTitle: "Health Services And Multi-Speciality Hospital",
     introPoints: [
-      "Aaryans Group has executed the takeover of an operational Active Pharmaceutical Ingredient (API) manufacturing plant, with plans to expand capacity for critical pharmaceutical raw materials under the flagship brand.",
-      "Investing Rs. 1,140 crores across healthcare verticals, the group is establishing multi-specialty hospitals, diagnostic centers, pathology labs, ENT care facilities, wellness centers (gymnasiums, spas with herbal and natural therapy), and a dedicated free cancer hospital for underprivileged communities.",
-      "The segment leverages internal group synergiesâ€”utilizing oxygen from hydrogen production plants and air ambulance support from the aviation verticalâ€”creating 1,200 direct job opportunities."
+      "The proposed project focuses on establishing a cutting-edge healthcare facility offering comprehensive medical services, including inpatient and outpatient care, diagnostics, emergency services, surgical treatments, and wellness programs.",
+      "The hospital will integrate state-of-the-art medical technology and equipment, with a highly skilled team of medical professionals providing top-quality care.",
+      "Telemedicine, preventive healthcare, and holistic wellness services will be key features of the business, ensuring accessibility and the well-being of every patient.",
+      "Our Commitment: To provide high-quality, affordable, and accessible healthcare services to people across India.",
+      "Patient First: We deliver comprehensive healthcare covering prevention, treatment, and post-care, with a patient-first approach in every service we offer.",
+      "Looking Ahead: We aspire to become a leading healthcare provider in India, known for excellent patient care, innovative medical practices, and compassion, expanding nationally and internationally to shape the future of healthcare through patient well-being, technology, and inclusivity."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/healthcare1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Healthcare_1.mp4",
@@ -794,7 +986,7 @@ export const sectorData = {
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/healthcare3.jpg"
       },
       {
-        text: "Our vision would be to set up hospitals with state of art equipmentâ€™s and advance laboratory testing Research Centers which will be manned by the expert medical personnel.",
+        text: "Our vision would be to set up hospitals with state-of-the-art equipment and advanced laboratory testing Research Centers which will be manned by the expert medical personnel.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/healthcare4.jpg"
       },
       {
@@ -817,6 +1009,15 @@ export const sectorData = {
     subtitle: "HOSPITAL",
     description: "Specialized oncology center focusing on precision radiotherapy, chemotherapy, and advanced robotic surgeries for comprehensive cancer care.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/cancer-hospital.jpg",
+    introTitle: "Specialist Cancer Hospital",
+    introPoints: [
+      "The proposed project focuses on setting up a specialist cancer hospital dedicated to the diagnosis, treatment, and care of cancer patients.",
+      "The hospital will provide advanced oncology services, including radiation therapy, chemotherapy, immunotherapy, and personalised cancer treatments, alongside surgical oncology services.",
+      "The facility will be equipped with state-of-the-art medical equipment and a skilled team of oncologists, nurses, and support staff, offering comprehensive care including outpatient and inpatient services, palliative care, and cancer rehabilitation programs.",
+      "Our Commitment: To provide world-class cancer care that is accessible, affordable, and focused on the individual needs of each patient.",
+      "Care for All: We aim to deliver cutting-edge treatments in a compassionate environment, making advanced cancer therapies available to all segments of society.",
+      "Looking Ahead: We aspire to become a leading cancer treatment centre in India, known for innovative treatments, world-class facilities, and a compassionate approach, improving the quality of life for cancer patients through early detection, personalised treatment, and holistic support services."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/CancerCare_1.mp4"
   },
   "injectables": {
@@ -853,9 +1054,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/aadya-sanrachna.jpg",
     introTitle: "Aadya Sanrachna (Business Analysis)",
     introPoints: [
-      "Aadya Sanrachna delivers expert strategic consulting and data-driven business analysis to optimize corporate architectures across group verticals.",
-      "The division focuses on organizational restructuring, feasibility studies, and growth modeling to streamline operational efficiencies.",
-      "Through systematic market research and process optimization, it provides foundational analytical support for expanding business ventures."
+      "Aadya Sanrachna provides Business Analysis Services, offering expert insights, strategies, and recommendations that help businesses improve performance and achieve their goals, with analysts assessing processes, systems, and structures to solve business challenges.",
+      "Our services include process optimisation, IT system implementation, data analysis, market research, and risk management.",
+      "Serving companies across industries, we help clients streamline operations, enhance decision-making, and increase profitability through deep analysis, high-quality reports, and actionable insights, positioning us as a leading name in business consulting in India.",
+      "Our Commitment: To empower businesses with tailored, data-driven insights that help them make informed decisions, drive growth, and enhance efficiency.",
+      "Lasting Solutions: Our comprehensive Business Analysis Services bridge the gap between business challenges and sustainable solutions.",
+      "Looking Ahead: We aspire to be the leading provider of Business Analysis Services in India and globally, building a future where businesses of every size and industry have the tools and knowledge to continuously adapt and thrive in a dynamic market."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/businessanalysis1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/BusinessAnalysis_1.mp4",
@@ -872,6 +1076,15 @@ export const sectorData = {
     subtitle: "SERVICES",
     description: "Revolutionizing urban transit with premium point-to-point aerial mobility solutions for time-efficient executive travel.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/air-cab.jpg",
+    introTitle: "Air Cab Services",
+    introPoints: [
+      "The Air Cab Service business provides urban air mobility solutions, using small aircraft or drones to transport passengers over short distances.",
+      "It offers a quick, efficient, and cost-effective alternative to traditional ground transportation such as taxis and cars.",
+      "The business operates in a rapidly growing market driven by technologies such as electric vertical takeoff and landing (eVTOL) aircraft, which are set to revolutionise urban transportation by reducing traffic congestion and pollution.",
+      "Our Commitment: To revolutionise urban mobility in India with safe, affordable, and efficient air transportation that connects cities and reduces traffic congestion.",
+      "Air Travel for Everyone: We aim to make air travel as accessible as ground transportation, offering customers a fast and comfortable way to travel.",
+      "Looking Ahead: We aspire to become a global leader in urban air mobility, offering sustainable, environmentally friendly air travel that improves city life and reduces traffic-related emissions, in a world where cities are seamlessly connected by aerial transportation networks for faster, safer, and more efficient travel."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/AirCab_1.mp4"
   },
   "aviation-sector": {
@@ -882,14 +1095,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/aviation-sector.jpg",
     introTitle: "Aviation Sector",
     introPoints: [
-      "Aaryans Group is entering the aviation sector by establishing affordable Air Cab services connecting major urban centers with underserved rural regions.",
-      "The service addresses growing nationwide demand for time-efficient regional travel while offering bespoke flight experiences for special occasions.",
-      "This vertical also strategically supports healthcare operations by offering air ambulance services across key destinations."
+      "The aviation sector in India is poised for rapid growth, driven by increasing demand for both domestic and international air travel.",
+      "The project focuses on developing a comprehensive aviation business spanning passenger flight services, cargo transportation, maintenance, repair, and overhaul (MRO) services, as well as ground handling and customer services.",
+      "By modernising fleets, introducing cost-efficient operations, and delivering high-quality services, the initiative will enhance air connectivity, support India's regional connectivity initiative, encourage economic integration within and beyond the country, and advance India's ambition to become a global aviation hub.",
+      "Our Commitment: To provide reliable, affordable, and world-class aviation services that create seamless connectivity across India and the globe.",
+      "Safety and Service: We contribute to the growth of the aviation industry through innovative solutions, operational efficiency, and superior customer service, with an unwavering commitment to safety and sustainability.",
+      "Looking Ahead: We aspire to become a leading player in Indian and global aviation as an integrated airline and aviation services company built on safety, customer satisfaction, and innovation, delivering reliable passenger and cargo services that make air travel more accessible to people across India."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/avi1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Aviation%20Sector_1.mp4",
    
-     differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -917,6 +1133,15 @@ export const sectorData = {
     subtitle: "PROGRAM BUSINESS",
     description: "Luxury maritime experiences and integrated cruise program management featuring world-class hospitality and global itineraries.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/cruise.jpg",
+    introTitle: "Cruise Shipping And Program Business",
+    introPoints: [
+      "Cruise shipping is the business of providing luxury sea voyages on passenger ships, offering a wide range of amenities and activities along the journey.",
+      "This project aims to establish and expand the cruise shipping business in India, leveraging the nation's rich maritime heritage, scenic coastal regions, and emerging tourism market.",
+      "It will provide premium cruise services, luxury ship programs, and related tourism services, with the goal of making India one of the world's top cruise destinations.",
+      "Our Commitment: To establish India as a leading global cruise destination, offering luxury cruise experiences while contributing to the growth of India's tourism and maritime industries.",
+      "Unforgettable Journeys: We create memorable travel experiences that blend modern luxury with India's rich cultural heritage.",
+      "Looking Ahead: We aspire to be recognised as the premier provider of luxury cruise services in the Indian Ocean region, setting the benchmark for excellence in customer service, innovation, and sustainable tourism."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Cruise_1.mp4"
   },
  "food-and-beverage": {
@@ -968,14 +1193,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/hospitality.jpg",
     introTitle: "Hospitality Sector",
     introPoints: [
-      "Backed by India's robust agricultural ecosystem and a consumer-packaged goods industry where F&B commands ~40% share, Aaryans is establishing an international network of premium resorts, hotels, and restaurants.",
-      "The strategy aligns with key market tailwinds, including a $16B non-alcoholic beverage market, $35B alcoholic beverage segment, and projected FDI inflows reaching $33B in food processing.",
-      "The group delivers world-class guest hospitality and dining experiences designed to provide maximum value for money."
+      "The proposed project focuses on establishing and expanding a comprehensive hospitality business in India, catering to the growing demand for quality accommodation, dining, and leisure services.",
+      "The business will include luxury hotels, restaurants, event venues, and recreational spaces, targeting both domestic and international tourists.",
+      "With India's hospitality sector growing rapidly, driven by rising tourism, increasing disposable incomes, and an expanding middle class, the project aims to tap into this market by offering premium experiences across every touchpoint.",
+      "Our Commitment: To deliver exceptional, high-quality hospitality services, giving our guests unparalleled experiences through world-class amenities, excellent customer service, and innovative offerings.",
+      "Leading with Purpose: We aim to be a leader in the Indian hospitality sector, known for sustainability, inclusivity, and our contribution to local economies.",
+      "Looking Ahead: We aspire to become India's most trusted and preferred hospitality brand, ensuring customer satisfaction through personalised services while promoting eco-friendly practices and supporting the socio-economic development of local communities."
     ],
     introImage: "/images/foodb2.png",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Hospitality_1.mp4",
     
-       differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -1024,9 +1252,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/import-export.jpg",
     introTitle: "Import And Export",
     introPoints: [
-      "Aaryans Group facilitates cross-border commerce aligning with Indiaâ€™s trade footprint of exporting ~7,500 commodities across 190 nations and importing ~6,000 items from 140 countries.",
-      "The unit focuses heavily on high-volume export hubs, capitalizing on key contributing manufacturing states (Maharashtra, Gujarat, Karnataka, Tamil Nadu, and Telangana) that drive 70% of total national exports.",
-      "Services provide end-to-end global trade management, customs navigation, and international distribution networks."
+      "The import and export business is a fundamental part of global trade, moving goods and services across international borders to fulfil consumer needs, create business opportunities, and promote economic growth.",
+      "The import business brings products from foreign markets into India, while the export business takes domestic products to international markets.",
+      "The project aims to facilitate and streamline trade operations, ensure regulatory compliance, and provide a seamless connection between suppliers, manufacturers, and consumers across borders.",
+      "Our Commitment: To foster a globally connected trade network that bridges domestic producers and international markets through efficient, sustainable, and compliant import and export services.",
+      "Global Reach: We aim to empower businesses to expand their reach worldwide, create employment opportunities, and contribute to India's economic growth.",
+      "Looking Ahead: We aspire to become a leading player in India's import-export ecosystem through innovative solutions, improved operational efficiency, and expanded market reach, building long-term relationships with international and domestic partners and a trade platform that is transparent, reliable, and cost-effective."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/import1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/ImportExport_1.mp4",
@@ -1057,9 +1288,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/marketing.jpg",
     introTitle: "Marketing And Advertising Services",
     introPoints: [
-      "Aaryans Group delivers full-funnel advertising solutions spanning TV (40% ad market share), Digital (36%), Print (19%), and Outdoor/Radio/Cinema channels.",
-      "The initiative leverages India's rapidly growing Media & Entertainment industry, driven by digital ad spend expanding at a 29% CAGR past INR 246 Billion.",
-      "Services provide strategic brand architecture, public communications, and targeted marketing campaigns for internal verticals and corporate clients."
+      "The Marketing and Advertising Services business provides comprehensive marketing solutions and advertising strategies that help businesses increase brand awareness, drive customer engagement, and achieve measurable growth.",
+      "Our services include digital marketing, traditional advertising, branding, market research, content creation, public relations, and social media management.",
+      "Through these services, businesses can effectively reach their target audience and strengthen their presence in the market.",
+      "Our Commitment: To empower businesses of all sizes with innovative marketing and advertising solutions that enhance brand visibility, increase customer engagement, and drive sustainable growth.",
+      "Connecting Brands: We bridge the gap between businesses and their target audiences through tailored, results-driven marketing strategies.",
+      "Looking Ahead: We aspire to become India's leading marketing and advertising services provider, recognised for creative, effective, and results-oriented strategies, and to build long-term partnerships by continuously evolving with changing consumer behaviour and technology."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/marketing1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Marketing_1.mp4",
@@ -1073,7 +1307,7 @@ export const sectorData = {
     futureTitle: "FUTURE PROSPECTS FOR AARYANS",
     futureProspects: [
       {
-        text: "The digital marketing services are used over an extended period to complete the business's marketing goals and objectives and spread client awareness about the companyâ€™s product and services, so offered by it.",
+        text: "The digital marketing services are used over an extended period to complete the business's marketing goals and objectives and spread client awareness about the company's product and services, so offered by it.",
         image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/marketing2.jpg" // Image with hikers
       },
       {
@@ -1092,12 +1326,19 @@ export const sectorData = {
     subtitle: "BUSINESS",
     description: "Reliable maritime freight solutions and containerized cargo operations connecting major global ports and trade routes.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/shipping.jpg",
+    introTitle: "Shipping Business",
+    introPoints: [
+      "The shipping industry involves the transportation of goods and passengers by sea, and this project focuses on establishing a shipping business that facilitates import, export, and the movement of goods across global and domestic routes.",
+      "Our services include container shipping, bulk cargo transport, and specialised freight services.",
+      "The business is positioned to serve a diverse range of industries, including manufacturing, retail, agriculture, and energy.",
+      "Our Commitment: To provide efficient, reliable, and sustainable shipping services that connect global markets, foster economic growth, and contribute to the development of India's maritime sector.",
+      "Setting Standards: We strive to set new standards of excellence in the shipping industry, delivering value for our clients, stakeholders, and employees.",
+      "Looking Ahead: We aspire to become India's leading shipping service provider, recognised globally for quality, safety, and environmental responsibility, while enhancing India's maritime infrastructure, improving international trade efficiency, and building a competitive shipping sector."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Shipping_1.mp4"
   },
 
 
-
-  
   "sea-and-river-aviation": {
     tag: "Services Sector",
     title: "SEA AND RIVER",
@@ -1106,9 +1347,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/sea-and-river-aviation.jpg",
     introTitle: "Sea And River Aviation",
     introPoints: [
-      "The division develops and operates amphibious seaplane services capable of seamless takeoff and landing across oceans, rivers, and inland lakes.",
-      "It creates direct transit links that bypass traditional airport constraints, offering sustainable alternatives to standard road, rail, and air travel.",
-      "Operations encompass coastal tourism, regional passenger travel, high-priority cargo transport, and emergency medical/rescue missions."
+      "The Sea and River Aviation business involves operating aircraft designed for water landings, such as seaplanes and amphibious aircraft.",
+      "It aims to provide cost-effective, fast, and sustainable air travel options across rivers, lakes, and coastal areas.",
+      "The focus is on reducing travel time to remote areas, boosting tourism, and supporting the movement of goods and passengers between islands and regions not easily accessible by road or traditional air travel.",
+      "Our Commitment: To revolutionise transportation by offering a seamless, eco-friendly, and efficient domestic travel solution for remote and underserved regions.",
+      "Connecting Communities: We aim to enhance connectivity, promote tourism, and support local economies.",
+      "Looking Ahead: We envision a future where every remote destination is just a flight away, offering better accessibility, shorter travel times, and sustainable growth for local economies, as we strive to lead innovative aviation solutions in India and around the world."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/seaandriver0.jpg",
     video: "/assets/videos/SeaAviation_1.mp4"
@@ -1120,6 +1364,15 @@ export const sectorData = {
     subtitle: "EVENTS",
     description: "Premium event management specializing in large-scale corporate summits, cultural festivals, and high-profile brand launches with end-to-end execution.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/aatharv-events.jpg",
+    introTitle: "Aatharv Events",
+    introPoints: [
+      "Aatharv Events is an all-inclusive event management company specialising in corporate events, entertainment events, management events, and prestigious award shows such as Aaryans Sanman, Navdurga Sanman, Patrakar Sanman, Chitrapat Sanman (honouring Marathi cinema), and Natak Sanman (honouring theatre).",
+      "We deliver professional, creative, and high-impact events across sectors, with end-to-end solutions covering planning, coordination, execution, and post-event analysis.",
+      "Our high-profile award shows, honouring prominent figures in Marathi cinema, journalism, and theatre, add a unique dimension to our business.",
+      "Our Commitment: To create unforgettable experiences by organising innovative, well-managed, and impactful events that bring people together.",
+      "Celebrating Excellence: We celebrate culture, excellence, and achievement through awards like Aaryans Sanman, while delivering top-tier corporate and entertainment events tailored to every client's needs.",
+      "Looking Ahead: We aspire to be India's premier event management company, known for creativity, professionalism, and memorable events, and to take Aatharv Events global as a leader in event management and awards, especially within India's entertainment and cultural sectors."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Events_1.mp4"
   },
   "agc-sports": {
@@ -1128,6 +1381,15 @@ export const sectorData = {
     subtitle: "SPORTS",
     description: "Promoting athletic excellence through professional sports leagues, talent management, and international sporting event infrastructure.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/agc-sports.jpg",
+    introTitle: "AGC Sports Channel",
+    introPoints: [
+      "AGC Sports Channel aims to revolutionise the sports media landscape with a comprehensive approach to sports coverage.",
+      "Beyond live sports events, the channel will offer virtual training, sports activities, and professional skill development.",
+      "Its programming centres on information-rich content that promotes local games and fosters athlete development, creating a platform that engages viewers, athletes, and sports enthusiasts in a holistic sports ecosystem.",
+      "Our Commitment: To promote local and regional sports in India through comprehensive and engaging coverage, empowering individuals, teams, and sports organisations with informative content, virtual training programs, and skill development.",
+      "Grassroots Focus: We bridge the gap between traditional sports media and grassroots sporting communities.",
+      "Looking Ahead: We aspire to become the leading sports channel in India and around the world, fostering a well-informed, skilled, and passionate sports community, and democratising access to high-quality sports content, training, and coaching to raise the level of sporting excellence in India and beyond."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Sports_1.mp4",
     
     socialLinks: [
@@ -1141,6 +1403,15 @@ export const sectorData = {
     subtitle: "PRODUCTION",
     description: "A leading Marathi film production house dedicated to storytelling that resonates with regional heritage and modern cinematic standards.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/sumukh-prod.jpg",
+    introTitle: "Sumukh Chitra",
+    introPoints: [
+      "Sumukh Chitra is a theatre company committed to promoting the rich cultural heritage of India through dynamic and innovative theatrical performances.",
+      "The company specialises in producing high-quality plays, musicals, and interactive performances that blend traditional Indian storytelling with modern theatrical techniques.",
+      "We strive to build a bridge between diverse audiences, deepening their understanding of Indian culture and society through the universal language of theatre.",
+      "Our Commitment: To bring Indian theatre to the forefront of the global stage, promote cultural diversity, and foster an environment of creativity and expression through the performing arts.",
+      "Connecting Communities: Through exceptional performances, we seek to connect people across communities and celebrate the richness of Indian culture.",
+      "Looking Ahead: We aspire to become a leading force in the global theatre industry, showcasing Indian art and culture through innovative, thought-provoking, and engaging performances for audiences worldwide, while fostering an appreciation for the timeless tradition of Indian theatre."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/MarathiFilm_1.mp4"
   },
   "vishwavinayak-production-film-production-house": {
@@ -1149,6 +1420,15 @@ export const sectorData = {
     subtitle: "PRODUCTION",
     description: "Commercial film production house focusing on high-budget feature films, creative direction, and global distribution networks.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/vishwavinayak.jpg",
+    introTitle: "Sumukh & Vishwavinayak Productions",
+    introPoints: [
+      "Sumukh & Vishwavinayak Productions is a Marathi film production house dedicated to producing high-quality films that entertain audiences and support the growth of the Marathi film industry.",
+      "The production house focuses on films that resonate with contemporary social issues and regional stories, across diverse genres such as drama, comedy, and thrillers.",
+      "By nurturing local talent and using the latest filmmaking techniques, the company seeks to establish itself as a prominent name in Marathi cinema.",
+      "Our Commitment: To deliver thought-provoking and entertaining Marathi films that celebrate the richness of Marathi culture, address social issues, and provide high-quality entertainment.",
+      "Empowering Talent: We aim to contribute to the growth of the Marathi film industry, promote local talent, and give regional stories an international platform.",
+      "Looking Ahead: We aspire to become one of India's leading Marathi film production houses, recognised globally for innovative, culturally enriching, and commercially successful films that reach regional and international audiences through a sustainable model that fosters creativity and industry growth."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/FilmProd_1.mp4"
   },
   "news-uncut-marathi-news-channel": {
@@ -1157,13 +1437,21 @@ export const sectorData = {
     subtitle: "UNCUT",
     description: "A 24/7 Marathi news channel delivering unbiased, real-time reporting and deep-dive investigative journalism for the global Maharashtrian community.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/news-uncut.jpg",
+    introTitle: "News Uncut",
+    introPoints: [
+      "News Uncut is a new Marathi news channel with a unique approach to journalism, delivering factual, unfiltered news in an easy-to-understand and transparent manner.",
+      "Our concept, \"Batami Jashi Chya Tashi\", emphasises presenting the truth without sensationalism, bias, or distortion, while adhering to strict journalistic ethics.",
+      "Our goal is to create a platform where information is presented accurately, fostering lasting trust with our audience.",
+      "Our Commitment: To provide unfiltered, truthful, and unbiased news to Marathi-speaking people, ensuring every citizen is informed with the most accurate and trustworthy news.",
+      "Ethical Journalism: News Uncut promotes transparency and ethical reporting, aiming to be the go-to source for factual and credible news.",
+      "Looking Ahead: We aspire to establish News Uncut as the leading Marathi-language news platform on TV and digital media, recognised for journalistic integrity, credibility, and public service, and to drive positive change in media consumption by prioritising fact-based reporting."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/News_1.mp4",
    
     socialLinks: [
       { platform: "instagram", url: "https://www.instagram.com/newsuncut.tv/" },
       { platform: "youtube", url: "https://www.youtube.com/@newsuncutchannel" },
       { platform: "google", url: "https://newsuncut.tv/" }
-    
     ]
   },
   "ott-apps-idiot-box-and-saltpix": {
@@ -1172,6 +1460,15 @@ export const sectorData = {
     subtitle: "SALTPIX",
     description: "Next-generation OTT streaming platforms offering a vast library of original web series, regional cinema, and exclusive infotainment content.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/ott-apps.jpg",
+    introTitle: "OTT Apps - Idiot Box & Saltpix",
+    introPoints: [
+      "Idiot Box is an OTT platform offering a wide array of Marathi content, including movies, theatre, web series, documentaries, special interviews, news, radio, music, books, and historical and current affairs programs.",
+      "Its unique selling point is an integrated AI-based market store that delivers personalised recommendations and a tailored shopping experience, creating an enhanced entertainment and shopping ecosystem.",
+      "Saltpix is a similar OTT platform for a broader audience, offering movies, theatre, web series, and documentaries in Hindi, English, and other regional languages, along with its own AI-based market store for a unique way to watch and shop.",
+      "For Marathi Audiences: Idiot Box aims to become the leading OTT platform for Marathi content, revolutionising the way Marathi audiences consume content and shop through an AI-driven marketplace.",
+      "For Every Indian: Saltpix aims to create a diverse, multilingual OTT platform that caters to the varied needs and interests of Indian audiences, enhancing entertainment with AI-based shopping experiences.",
+      "Looking Ahead: We aspire to be the top choice for OTT content across multiple languages and genres, building a global community of viewers and shoppers and redefining entertainment and online commerce by combining rich cultural content with cutting-edge technology."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/OTT_1.mp4"
   },
   "praja-jagruti-marathi-newspaper": {
@@ -1207,12 +1504,21 @@ export const sectorData = {
     subtitle: "INFOTAINMENT",
     description: "A specialized broadcast channel blending education and entertainment with a focus on art, culture, and lifestyle programming.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/swarang.jpg",
+    introTitle: "Swarang Infotainment Channel",
+    introPoints: [
+      "Swarang Infotainment Channel is a Marathi-language infotainment television channel that aims to deliver positive, helpful, and informative content to its viewers.",
+      "The channel focuses on producing shows and content that have a direct, positive impact on society and contribute to a healthy social environment.",
+      "Our content is centred on promoting culture, values, education, entertainment, and social awareness, ensuring that viewers not only enjoy entertainment but also learn something constructive and positive.",
+      "Our Commitment: To provide positive and impactful entertainment and information to society, inspiring, educating, and engaging viewers with content that promotes social good, culture, and well-being.",
+      "Building Community: We are dedicated to building a well-informed, harmonious, and progressive community through innovative and socially relevant programming.",
+      "Looking Ahead: We aspire to become a leading infotainment channel for Marathi audiences in India and around the world, recognised for content that creates lasting value, where every show nurtures the mind, body, and spirit and helps build a socially aware and compassionate society."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Infotainment_1.mp4",
     
-     socialLinks: [
+    socialLinks: [
       { platform: "instagram", url: "https://www.instagram.com/swarang.tv/" },
       { platform: "youtube", url: "https://www.youtube.com/@swarangtvmarathi" }
-     ]
+    ]
   },
   // --- PUBLICATIONS SECTOR ---
   "chitran-magazine-education-in-arts-and-drawing": {
@@ -1221,6 +1527,15 @@ export const sectorData = {
     subtitle: "MAGAZINE",
     description: "A premier educational publication dedicated to fine arts, traditional drawing techniques, and fostering creative talent across generations.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/chitran.jpg",
+    introTitle: "Chitran Magazine - Education In Arts And Drawing",
+    introPoints: [
+      "Chitran Magazine is a unique initiative focused on educating people about various forms of art and drawing.",
+      "The publication aims to raise awareness of the significance of art education and its relevance in both personal and professional life.",
+      "The magazine offers a rich combination of visual arts, techniques, and stories from seasoned artists, catering to students, professionals, and anyone interested in the creative arts.",
+      "Our Commitment: To inspire creativity and foster a deeper understanding of art and drawing through valuable educational content.",
+      "Art for Everyone: We encourage individuals, especially students, to explore the world of art and design as a medium for self-expression and personal growth.",
+      "Looking Ahead: We aspire to become India's leading educational arts magazine, empowering individuals with the knowledge and skills to pursue art in its many forms, and building a vibrant creative community where artists, educators, and enthusiasts learn, share, and grow together."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/ArtsEdu_1.mp4"
   },
   "onecut-entertainment-magazine": {
@@ -1229,6 +1544,15 @@ export const sectorData = {
     subtitle: "MAGAZINE",
     description: "A high-gloss lifestyle and entertainment monthly covering the latest in cinema, celebrity culture, and the performing arts.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/onecut-mag.jpg",
+    introTitle: "Onecut Entertainment Magazine",
+    introPoints: [
+      "Onecut is an entertainment magazine designed to bring its audience the latest trends, news, and features from the world of entertainment.",
+      "Our coverage spans movies, TV shows, music, celebrity interviews, fashion, and pop culture.",
+      "The aim is to create a vibrant platform that engages readers with a wide variety of content, catering to all age groups and demographics interested in the entertainment industry.",
+      "Our Commitment: To provide our readers with high-quality, engaging, and insightful content across the entertainment and business sectors, fostering an informed, educated, and engaged audience.",
+      "Trusted Coverage: We aim to become one of India's leading platforms for timely, accurate, and in-depth coverage of entertainment and business developments.",
+      "Looking Ahead: We aspire to be recognised as one of India's leading entertainment and business magazines, offering unparalleled content that bridges industry experts, entrepreneurs, professionals, and the general public, while expanding into global markets as an influential voice in our fields."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Entertainment_1.mp4"
   },
   "masters-stroke-business-magazine": {
@@ -1245,6 +1569,15 @@ export const sectorData = {
     subtitle: "CREATION",
     description: "A full-service publishing and high-volume printing house specializing in academic texts, literature, and premium corporate publications.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/swaroop-creation.jpg",
+    introTitle: "Book Publishing & Printing House",
+    introPoints: [
+      "Swaroop Creation is a book publishing and printing house based in India, specialising in the production, printing, and publishing of books in various formats.",
+      "The company aims to provide quality printing services to authors, publishers, and educational institutions, alongside a diverse array of books for readers across genres.",
+      "It offers end-to-end services, from manuscript printing to hardcover finishing and distribution, with a focus on sustainability and innovation in the publishing industry.",
+      "Our Commitment: To revolutionise the book publishing and printing industry by offering high-quality, cost-effective, and sustainable solutions.",
+      "Empowering Voices: We aim to empower authors, educators, and readers through accessible and affordable publishing services, while contributing positively to the literary culture of India.",
+      "Looking Ahead: We aspire to become India's leading book publishing and printing company, recognised for innovation, sustainability, and a dedication to fostering a love for reading, achieving a global reach while staying focused on local community development and empowerment through literature."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Publishing_1.mp4"
   },
   // --- TECHNICAL & INNOVATION SECTOR ---
@@ -1254,6 +1587,15 @@ export const sectorData = {
     subtitle: "INTELLIGENCE",
     description: "Developing proprietary neural networks and LLMs to automate industrial decision-making and enhance predictive analytics across global sectors.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/ai-tech.jpg",
+    introTitle: "Artificial Intelligence",
+    introPoints: [
+      "The project focuses on leveraging Artificial Intelligence (AI) to enhance productivity across sectors including manufacturing, agriculture, healthcare, and services.",
+      "By integrating AI-driven tools, the goal is to automate processes, optimise operations, and provide advanced data analytics that improve decision-making.",
+      "The business offers AI solutions, as both software and services, to companies across various industries in India and around the world.",
+      "Our Commitment: To revolutionise productivity in Indian industries with AI-powered solutions that drive automation, efficiency, and innovation.",
+      "Bridging the Gap: We connect advanced technology with traditional industries, ensuring sustainable growth and development across every sector.",
+      "Looking Ahead: We aspire to become a leader in AI productivity solutions, transforming industries globally, starting with India, and making AI accessible to businesses of all sizes so they can achieve higher productivity, smarter decisions, and long-term success."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/AI_1.mp4"
   },
   "aeronautical-and-astronautical-engineering": {
@@ -1272,14 +1614,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/fin-services.jpg",
     introTitle: "Financial Services",
     introPoints: [
-      "Aaryans Group is securing an NBFC license and credit society authorizations to provide accessible micro-business loans and consumer durable financing at competitive rates.",
-      "The group is launching a proprietary UPI payment application named 'My Treasure', designed as a feature-rich, user-friendly digital finance hub.",
-      "The financial services strategy focuses on driving social mobility and elevating living standards through streamlined credit and digital banking access."
+      "This project focuses on providing innovative financial services that enhance access to capital, promote financial literacy, and offer a wide range of tailored financial products for consumers and businesses in India.",
+      "It will leverage technology to introduce streamlined, user-friendly platforms for investing, lending, and financial planning.",
+      "The business is centred on digital financial products and services such as personal loans, business loans, wealth management, insurance, and investment services, meeting the growing demand for financial inclusion in India.",
+      "Our Commitment: To empower individuals and businesses across India with high-quality, affordable, and innovative financial services that enhance financial inclusion and foster economic growth.",
+      "A Trusted Ecosystem: We aim to build a secure, transparent, and accessible financial ecosystem for all.",
+      "Looking Ahead: We aspire to become a leading player in India's financial services sector by creating an integrated platform that offers seamless, tech-driven solutions for consumers and businesses, contributing to a robust financial infrastructure that serves every socio-economic class."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/financialservice1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Fintech_1.mp4",
    
-     differentTitle: "Why we are different?",
+    differentTitle: "Why we are different?",
     differentText: [
       "Aaryans Group has recently finalized a strategic partnership to leverage advanced Israeli technology for an upcoming venture into organic farming. The initiative is scheduled to commence operations in August 2023, with a primary objective of producing organic fruits and vegetables.",
       "This endeavor aligns with our overarching goal of providing consumers access to high-quality organic produce at affordable rates. As part of our commitment to community development, Aaryans Group aims to create job opportunities for the local populace. To ensure the success of this vision, we plan to implement comprehensive training programs, equipping individuals from the vicinity with the necessary skills for active participation in the project.",
@@ -1302,17 +1647,20 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/idm.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/IDM_1.mp4"
   },
- "indian-search-engine": {
+   "indian-search-engine": {
     tag: "Tech & Innovation",
     title: "LUKAPP",
     subtitle: "AARYANS SEARCH ENGINE",
     description: "Building a localized, multilingual search infrastructure that prioritizes Indian data privacy and regional context.",
-    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/lukaap.mp4",
+    image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/lukaap.jpg",
     introTitle: "LukAap - India's AI Search Engine",
     introPoints: [
-      "LukAap is an AI-powered search engine built for India that delivers direct answers with source citations in seconds via text or voice across 12 Indian languages without needing a signup[cite: 1].",
-      "Features integrated local shop comparison alongside Amazon and Flipkart prices, smart product detection, and natural conversational follow-ups[cite: 1].",
-      "Designed to democratize AI search for students, professionals, homemakers, smart shoppers, elderly users, and small business owners nationwide[cite: 1]."
+      "LukAap is an Indian search engine designed to cater to the needs of Indian users while aligning with local languages, cultures, and preferences.",
+      "It aims to provide an alternative to global search engines, offering a more localised and relevant experience.",
+      "The business delivers high-quality search services tailored for the Indian market, including web search, local business listings, news aggregation, and voice search.",
+      "Our Commitment: To empower India's digital landscape with a search engine that understands the diverse needs of Indian users, promotes local content, and contributes to the country's digital economy.",
+      "Every Language, Every User: We offer fast, secure, and relevant search results in multiple Indian languages, driving digital literacy and growth across the nation.",
+      "Looking Ahead: We aspire to become India's leading search engine, built on innovation, accessibility, and user-centric features, competing with global giants while reflecting India's cultural richness, so that every Indian, regardless of region or language, has access to relevant, secure, and customised information."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/lukaap.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/lukaap.mp4"
@@ -1325,9 +1673,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/it-services.jpg",
     introTitle: "Information Technology Services And Business",
     introPoints: [
-      "Developing a high-powered, indigenous search engine and virtual collaboration ecosystem, along with proprietary online digital classroom software tailored for educational institutions.",
-      "Engineered an interactive personal assistant robot named 'SWA' designed for friendly family engagement alongside launching local manufacturing for mobile phones, universal accessories, and electronics backed by a Rs. 2,500 Crore capital outlay and Taiwan technical collaboration.",
-      "The IT and robotics vertical is projected to generate over 1,200 direct tech employment opportunities across software development and hardware assembly lines."
+      "The project aims to establish a comprehensive Information Technology (IT) services company delivering cutting-edge solutions for businesses and institutions.",
+      "Our services include software development, IT consulting, digital transformation, cloud services, data analytics, cybersecurity, and artificial intelligence (AI) solutions.",
+      "The business will serve industries such as healthcare, finance, manufacturing, retail, and government, providing customised solutions that enhance operational efficiency, security, and data-driven decision-making.",
+      "Our Commitment: To empower businesses with innovative, scalable, and secure IT solutions that drive growth, enhance efficiency, and foster digital transformation.",
+      "Driving Modernisation: We aim to be a catalyst in the journey of businesses and institutions towards modernisation through technology.",
+      "Looking Ahead: We aspire to become a global leader in IT services, helping businesses worldwide navigate the complexities of the digital age, strengthening India's position as a global IT hub, and delivering value to customers and stakeholders alike."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/informationtechnologyaielectronics1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/IT_1.mp4"
@@ -1340,9 +1691,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/optical-semi.jpg",
     introTitle: "Optical Semi-Conductor Manufacturing",
     introPoints: [
-      "Aaryans Group is establishing a semiconductor manufacturing facility in Maharashtra to address surging demand across electric vehicles, energy storage, aviation, and consumer electronics.",
-      "The plant integrates advanced optical semiconductor fabrication to support renewable energy transitions and reduce national dependency on imported microchips.",
-      "Operations target dedicated R&D activities paired with large-scale industrial photonic and semiconductor chip production."
+      "The O.S.A.T (Optical Semiconductor Assembly and Testing) project focuses on the manufacturing and assembly of advanced semiconductor components, with a primary emphasis on optical semiconductors.",
+      "These components are critical in applications such as telecommunications, consumer electronics, medical devices, and artificial intelligence.",
+      "The business covers the production, assembly, and testing of optical semiconductors for a wide range of industries worldwide.",
+      "Our Commitment: To drive innovation in the semiconductor industry by producing high-quality, reliable, and cost-effective optical semiconductors that power modern technology.",
+      "Global Leadership: We aim to become a global leader in semiconductor manufacturing while contributing to India's technological and economic growth.",
+      "Looking Ahead: We aspire to establish O.S.A.T as a leading semiconductor manufacturer, recognised globally for innovation, quality, and sustainability, empowering industries worldwide with cutting-edge optical semiconductor technology while creating value for investors, stakeholders, and customers."
     ],
     introImage: "/images/",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Optical_1.mp4",
@@ -1382,14 +1736,17 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/space-debris.jpg",
     introTitle: "Space Debris Management",
     introPoints: [
-      "Shunya Awkasa provides orbital tracking and debris mitigation solutions to address space waste generated by decades of global satellite and rocket launches.",
-      "The initiative develops surveillance and monitoring cataloging systems to track defunct payloads, rocket stages, and orbital fragmentation risks.",
-      "Focuses on maintaining sustainable Earth orbital pathways to safeguard active commercial and scientific satellite infrastructure."
+      "Shunya Awkasa is a visionary project focused on managing and mitigating space debris, which poses a significant threat to space infrastructure and future space exploration.",
+      "Space debris consists of defunct satellites, spent rocket stages, and other discarded materials orbiting Earth, which can collide with operational satellites, spacecraft, and even the International Space Station (ISS).",
+      "The project aims to develop technologies and solutions to safely remove, neutralise, or repurpose space debris, ensuring a sustainable space environment for future generations.",
+      "Shunya Awkasa will deploy systems that use cutting-edge technologies such as robotic arms, laser systems, and autonomous spacecraft to address the space debris issue safely and efficiently.",
+      "Our Commitment: To ensure the long-term sustainability of space exploration by developing and deploying advanced debris-mitigation technologies, leading global space debris management with solutions that protect Earth's orbit and support the sustainable growth of the space industry.",
+      "Looking Ahead: We aspire to make Earth's orbit safe for the continuous progress of space exploration and satellite technology. By 2035, we envision a world where space debris no longer threatens satellite operations, space missions, or humanity's ability to explore beyond Earth."
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/space1.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/SpaceDebris_1.mp4",
    
-     futureTitle: "FUTURE PROSPECTS FOR AARYANS",
+    futureTitle: "FUTURE PROSPECTS FOR AARYANS",
     futureProspects: [
       {
         text: "Aaryans group is in talks with the overseas partner with whom the paper work is already executed and the technology is being developed. Aaryans has been working on this sector since 2 years and is expected to taste success by the end of 2024.",
@@ -1425,9 +1782,12 @@ export const sectorData = {
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/space-services.jpg",
     introTitle: "Space Services",
     introPoints: [
-      "Aaryans Space Services focuses on forward integration by deploying proprietary satellites for real-time fleet management and GPS vehicle tracking across internal automotive verticals.",
-      "The division manages commercial satellite launch support, ground station telecommunications, and orbital telemetry data monitoring.",
-      "R&D initiatives center on scalable, high-precision orbital communications designed for commercial and industrial logistics."
+      "The project focuses on establishing a world-class educational institution for space services engineering, offering specialised courses and training programs in satellite communication, space technology, satellite operations, and related fields.",
+      "It will provide a robust education in space engineering, preparing students to meet the growing demand for skilled professionals in the rapidly expanding global space industry.",
+      "This venture aims to create a skilled workforce that will contribute to India's leadership in space exploration and satellite technology.",
+      "Our Commitment: To establish a centre of excellence in space services engineering education, developing highly skilled professionals who will drive innovation and technological advancement in the space sector.",
+      "Hands-On Learning: We combine practical, hands-on training with strong theoretical knowledge, equipping students with the skills needed to contribute to India's growing space ambitions.",
+      "Looking Ahead: We aspire to position India as a global leader in space technology and services by nurturing the brightest minds in space engineering, fostering innovation, knowledge-sharing, and entrepreneurship so that our students play pivotal roles in the evolving space industry and India's continued progress in space exploration."
     ],
     introImage: "/images/spaceservice1.png",
     video: "/assets/videos/SpaceServices_1.mp4"
@@ -1438,6 +1798,15 @@ export const sectorData = {
     subtitle: "GENERATION",
     description: "Harnessing the kinetic power of ocean waves through modular buoy systems to produce clean, consistent hydro-electricity.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/wave-energy.jpg",
+    introTitle: "Wave Energy Generation",
+    introPoints: [
+      "Wave energy generation involves harnessing the power of ocean waves to produce electricity, a clean and renewable source of energy.",
+      "The technology uses systems such as oscillating water columns, point absorbers, and attenuators to capture wave motion and convert it into mechanical or electrical energy.",
+      "The business aims to provide sustainable, clean energy solutions while reducing dependence on fossil fuels, with a focus on developing wave energy infrastructure, including the equipment and systems for energy conversion, storage, and distribution.",
+      "Our Commitment: To lead the way in sustainable energy solutions by pioneering wave energy technology in India.",
+      "Energy Security: We aim to contribute to a cleaner environment, reduce dependence on fossil fuels, and create long-term energy security for the nation.",
+      "Looking Ahead: We aspire to become a global leader in wave energy generation, building a sustainable and innovative energy industry that supports economic growth, environmental protection, and social well-being, and making India a hub for renewable energy by harnessing its vast coastal resources."
+    ],
     video: "/assets/videos/WaveEnergy_1 .mp4"
   },
   // --- Semiconductor / Micro Electronics ---
@@ -1535,6 +1904,15 @@ export const sectorData = {
     subtitle: "DEBRIS",
     description: "Advanced orbital tracking and active debris mitigation systems designed to monitor, catalog, and de-orbit hazardous space junk from critical operational orbits.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/space-debris1.jpg",
+    introTitle: "Space Vehicles Manufacturing",
+    introPoints: [
+      "The Space Vehicles Manufacturing project is designed to establish a comprehensive space vehicle production facility focused on developing and manufacturing advanced spacecraft, satellite launch vehicles, and related technologies.",
+      "The business will cater to both domestic and international markets, offering products and services that support space exploration, satellite communication, defence, and scientific research.",
+      "It will involve cutting-edge technologies, partnerships with space agencies, and a highly skilled workforce.",
+      "Our Commitment: To become a leading manufacturer of space vehicles, producing high-quality, cost-effective, and innovative spacecraft that support both commercial and scientific missions.",
+      "Global Ambition: We aim to contribute to global space exploration and satellite technology, propelling India to the forefront of the global space industry.",
+      "Looking Ahead: We aspire to build a world-class space vehicle manufacturing ecosystem in India that drives technological advancement, fosters innovation, and strengthens India's position as a global leader in space exploration, with long-term growth across both commercial and government space sectors."
+    ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/SpaceDebris_1.mp4"
   },
   "space-debris-lab-demo": {
@@ -1938,7 +2316,6 @@ export const sectorData = {
 
   // ==========================================
   // INFORMATION TECHNOLOGY
-  // ==========================================
    "entertainment-app-idiot-box": {
     tag: "Information Technology",
     title: "ENTERTAINMENT APP",
@@ -1954,6 +2331,7 @@ export const sectorData = {
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/ott_1.jpeg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/ott.mp4"
   },
+ 
   "financial-app-my-treasury": {
     tag: "Information Technology",
     title: "FINANCIAL APP",
@@ -1969,6 +2347,7 @@ export const sectorData = {
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/myteasury.png",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/myteasury.mp4"
   },
+ 
 
   // ==========================================
   // GRAPHENE

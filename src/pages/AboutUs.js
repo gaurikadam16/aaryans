@@ -69,7 +69,7 @@ const AboutUs = () => {
                 <div className="vm-icon-style"></div>
                 <div className="vm-info-style">
                   <h4>Vision</h4>
-                  <p>To achieve excellence in our industry as the​ leader, globally respected, financially sound and positioned to generate future value for Aaryans Group's stakeholders.</p>
+                  <p>To achieve excellence in our industry as the leader, globally respected, financially sound and positioned to generate future value for Aaryans Group's stakeholders.</p>
                 </div>
               </div>
               <div className="vm-box">
@@ -85,7 +85,6 @@ const AboutUs = () => {
       </section>
 
       {/* SECTION 4: VALUES */}
-{/* SECTION 4: VALUES (Premium Design) */}
       <section className="about-values-block">
         <div className="about-container">
           <div className="section-header-center">
@@ -134,7 +133,7 @@ const AboutUs = () => {
         </div>
       </section>
 
-      {/* SECTION 5: LEADERSHIP (The Main Attractive Section) */}
+      {/* SECTION 5: LEADERSHIP */}
       <section className="leadership-section">
         <div className="about-container">
           <div className="leadership-header">

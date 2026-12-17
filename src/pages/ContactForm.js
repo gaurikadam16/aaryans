@@ -1,33 +1,56 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import './ContactForm.css';
 
-const HubspotFormInit = ({ portalId, formId, region }) => {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://js.hsforms.net/forms/v2.js';
-    script.async = true;
-    script.defer = true;
+const HUBSPOT_SCRIPT_SRC = 'https://js.hsforms.net/forms/v2.js';
 
-    script.onload = () => {
-      if (window.hbspt) {
-        window.hbspt.forms.create({
-          region: region,
-          portalId: portalId,
-          formId: formId,
-          target: "#hubspot-contact-form-container"
-        });
-      }
+const HubspotFormInit = ({ portalId, formId, region }) => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const container = containerRef.current;
+
+    const createForm = () => {
+      if (cancelled || !window.hbspt || !container) return;
+      // Always start from an empty container so only ONE form can exist
+      container.innerHTML = '';
+      window.hbspt.forms.create({
+        region: region,
+        portalId: portalId,
+        formId: formId,
+        target: '#hubspot-contact-form-container',
+      });
     };
 
-    document.body.appendChild(script);
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
+    if (window.hbspt) {
+      // HubSpot script already loaded earlier
+      createForm();
+    } else {
+      // Re-use the script tag if it was already added (prevents loading it twice)
+      let script = document.querySelector(`script[src="${HUBSPOT_SCRIPT_SRC}"]`);
+      if (!script) {
+        script = document.createElement('script');
+        script.src = HUBSPOT_SCRIPT_SRC;
+        script.async = true;
+        script.defer = true;
+        document.body.appendChild(script);
       }
+      script.addEventListener('load', createForm);
+
+      return () => {
+        cancelled = true;
+        script.removeEventListener('load', createForm);
+        if (container) container.innerHTML = '';
+      };
+    }
+
+    return () => {
+      cancelled = true;
+      if (container) container.innerHTML = '';
     };
   }, [portalId, formId, region]);
 
-  return <div id="hubspot-contact-form-container"></div>;
+  return <div id="hubspot-contact-form-container" ref={containerRef}></div>;
 };
 
 const ContactForm = () => {
@@ -47,7 +70,7 @@ const ContactForm = () => {
             <span>📍</span> 
             <div>
               <strong>Head Office</strong><br/>
-              Bavdhan, Pune, Maharashtra, India
+              Nanded City, Pune, Maharashtra, India
             </div>
           </div>
           
