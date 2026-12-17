@@ -2,6 +2,44 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Gallery.css';
 
+/* ---------------------------------------------------------------
+   VERCEL BLOB IMAGES
+   New photos are stored at the root of the Blob store.
+   Blob links are case-sensitive (delhi1.JPG is not delhi1.jpg), so
+   every file name is matched here without caring about case, and the
+   exact Blob link is used.
+   --------------------------------------------------------------- */
+const BLOB_ROOT = 'https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com';
+
+const BLOB_FILES = [
+  'artist1.JPG', 'artist2.JPG', 'artist4.JPG',
+  'awtis1.JPG', 'awtis2.JPG', 'awtis3.JPG',
+  'b_ebike1.JPG', 'b_ebike2.JPG', 'b_ebike3.JPG',
+  'cmfund1.jpg', 'cmfund2.jpg', 'cmfund3.jpg',
+  'd&m1.JPG', 'd&m2.jpg', 'd&m3.JPG',
+  'delhi1.JPG', 'delhi2.JPG', 'delhi3.JPG',
+  'g1.jpeg', 'g2.jpeg', 'g3.jpeg',
+  'landon1.JPG', 'landon2.JPG', 'landon3.JPG',
+  'm&s1.jpg', 'm&s2.jpg',
+  'm&u1.jpg', 'm&u2.jpg', 'm&u3.jpg',
+  'navdurga.JPG', 'navdurga2026.JPG', 'navdurga26.JPG', 'navdurga_26.JPG',
+  'newsuncutopening1.JPG', 'newsuncutopening2.JPG', 'newsuncutopening3.JPG',
+  'padwa.JPG', 'padwa1.JPG', 'padwa2.JPG', 'padwa3.JPG',
+  'solapurpujan1.JPG', 'solapurpujan3.JPG', 'solapurpujan4.JPG'
+];
+
+// "delhi1.jpg" -> "https://.../delhi1.JPG"
+const BLOB_URLS = BLOB_FILES.reduce((acc, name) => {
+  acc[name.toLowerCase()] = `${BLOB_ROOT}/${encodeURIComponent(name)}`;
+  return acc;
+}, {});
+
+// Full links are used as they are; plain file names are turned into Blob links
+const getMediaSrc = (fileName) => {
+  if (/^https?:\/\//.test(fileName)) return fileName;
+  return BLOB_URLS[fileName.toLowerCase()] || `${BLOB_ROOT}/${encodeURIComponent(fileName)}`;
+};
+
 
 const Gallery = () => {
   const [selectedYear, setSelectedYear] = useState('All');
@@ -47,7 +85,6 @@ const Gallery = () => {
         'artist4.jpg'
       ] },
       { id: 113, year: '2026', type: 'Event', title: 'AWTIS', images: ['awtis1.jpg','awtis2.jpg','awtis3.jpg'] },
-
       { id: 114, year: '2026', type: 'Event', title: 'Navdurga Sanman', images: ['navdurga26.jpg','navdurga_26.jpg','navdurga2026.jpg'] },
      
     /* ---------------- EXISTING ITEMS (unchanged) ---------------- */
@@ -77,10 +114,6 @@ const Gallery = () => {
     { id: 5, year: '2021', type: 'Image', title: 'Donation Ceremony', fileName: 'https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/gallery5.jpg' },
     { id: 6, year: '2021', type: 'Image', title: 'Core Team Meeting', fileName: 'https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/gallery6.jpg' }
   ];
-
-  // Use full URLs (Vercel Blob) as-is; add a local folder only for plain file names
-  const getMediaSrc = (fileName, folder) =>
-    /^https?:\/\//.test(fileName) ? fileName : encodeURI(`/${folder}/${fileName}`);
 
   // Events are photo collections, so they belong to the "Image" category too
   const getCategory = (item) => (item.type === 'Event' ? 'Image' : item.type);
@@ -171,7 +204,7 @@ const Gallery = () => {
       <section className="gl-hero">
         <div className="gl-hero-bg" aria-hidden="true">
           <img
-            src="https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/g3.jpeg"
+            src={getMediaSrc('g3.jpeg')}
             alt="Gallery"
           />
           <div className="gl-hero-shade" />
@@ -291,7 +324,7 @@ const Gallery = () => {
                               aria-label={`Open photo ${idx + 1} of ${item.title}`}
                             >
                               <img
-                                src={getMediaSrc(img, 'images')}
+                                src={getMediaSrc(img)}
                                 alt={`${item.title} - photo ${idx + 1}`}
                                 loading="lazy"
                               />
@@ -371,7 +404,7 @@ const Gallery = () => {
                               aria-label={`Open photo ${idx + 1} of ${item.title}`}
                             >
                               <img
-                                src={getMediaSrc(file, 'images')}
+                                src={getMediaSrc(file)}
                                 alt={files.length > 1 ? `${item.title} - photo ${idx + 1}` : item.title}
                                 loading="lazy"
                               />
@@ -386,7 +419,7 @@ const Gallery = () => {
                   /* ----- VIDEO ----- */
                   return (
                     <div key={item.id} className="gl-media-card">
-                      <video controls><source src={getMediaSrc(item.fileName, 'videos')} /></video>
+                      <video controls><source src={getMediaSrc(item.fileName)} /></video>
                       <div className="gl-media-tags">
                         <span className="gl-tag-year">{item.year}</span>
                         <span className="gl-tag-type">{item.type}</span>
@@ -461,7 +494,7 @@ const Gallery = () => {
               <img
                 key={lightbox.index}
                 className="gl-lightbox-img"
-                src={getMediaSrc(lightbox.images[lightbox.index], 'images')}
+                src={getMediaSrc(lightbox.images[lightbox.index])}
                 alt={`${lightbox.title} - photo ${lightbox.index + 1}`}
               />
               {lightbox.images.length > 1 && (
@@ -486,7 +519,7 @@ const Gallery = () => {
                     onClick={() => setLightbox((prev) => ({ ...prev, index: idx }))}
                     aria-label={`Show photo ${idx + 1}`}
                   >
-                    <img src={getMediaSrc(img, 'images')} alt="" loading="lazy" />
+                    <img src={getMediaSrc(img)} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
