@@ -18,6 +18,8 @@ import './Home.css';
    re-created on every render)
    =================================================== */
 const BLOB = 'https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images';
+// New images (uploaded with upload-new-images.mjs) are at the root of the Blob store
+const BLOB_NEW = 'https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com';
 const HERO_DURATION = 6000;
 
 const createSlug = (text) =>
@@ -39,7 +41,7 @@ const SUB_ITEMS = {
   'Tourism Sector': ['Amusement Park And Water Park', 'Local Tourism', 'Museums', 'Science Park', 'Space Tourism', 'Underwater Tourism', 'Tourism Industry And Services'],
   'Education Sector': ['Aviation Education And Administration University', 'Broadcasting Engineering Education', 'Education Sector (Practical Knowledge-Based)', 'Robotics Education', 'Sport University'],
   'Healthcare Sector': ['Health Services Multi-Speciality Hospital', 'Medicine Industry', 'Specialist Cancer Hospital'],
-   'Service Sector': ['Aadya Sanrachna (Business Analysis)', 'Air Cab Services', 'Aviation Sector', 'Cruise Shipping And Program Business', 'Food And Beverage', 'Hospitality', 'Hovercraft Services', 'Import And Export Services', 'Marketing And Advertising Services', 'Shipping Business', 'Sea And River Aviation'],
+  'Service Sector': ['Aadya Sanrachna (Business Analysis)', 'Air Cab Services', 'Aviation Sector', 'Cruise Shipping And Program Business', 'Food And Beverage', 'Hospitality', 'Hovercraft Services', 'Import And Export Services', 'Marketing And Advertising Services', 'Shipping Business', 'Sea And River Aviation'],
   'Media & Entertainment': ['Aatharv Events', 'Agc Sports', 'Sumukh Production ( Marathi Film Production House)', 'Vishwavinayak Production (Film Production House)', 'News Uncut (Marathi News Channel)', 'OTT Apps: “Idiot box” And “Saltpix”', 'Praja Jagruti (Marathi Newspaper)', 'Sumukh Chitra (Theatre Company)', 'Swarang Infotainment Channel'],
   "Publication's": ['Chitran Magazine (Education In Arts And Drawing)', 'Onecut (Entertainment Magazine)', 'Masters Stroke (Business Magazine)', 'Swaroop Creation (Book Publishing And Printing House)'],
   'Cutting-Edge Tech': ['Artificial Intelligence', 'Aeronautical And Astronautical Engineering', 'Financial Services', 'Organic Semiconductor', 'Integrated Device Manufacturer', 'Indian Search Engine', 'Information Technology Services And Business', 'Optical Semiconductor Manufacturing', 'Robotics', 'Shunya Awkasa - Space Debris Management', 'Semiconductor Fab', 'Space Services', 'Wave Energy Generation'],
@@ -53,7 +55,7 @@ const HERO_SLIDES = [
     image: `${BLOB}/hydrogen.jpg`,
     overline: 'Hydrogen Power',
     title: 'Clean Energy, Powering Tomorrow.',
-    subtext: 'Harnessing the universe most abundant element for a zero-emission future.'
+    subtext: "Harnessing the universe's most abundant element for a zero-emission future."
   },
   {
     image: `${BLOB}/hero2.jpg`,
@@ -129,16 +131,16 @@ const UNIQUENESS = [
 ];
 
 const VENTURES = [
-  { name: 'Praja Jagruti', logo: `images/PP_page.jpg` },
+  { name: 'Praja Jagruti', logo: `${BLOB_NEW}/PP_page.jpg` },
   { name: 'Sumukh Chitra', logo: `${BLOB}/sumukhchitra.jpg` },
-  { name: 'AGC Sports', logo: `images/AGC_sports.png` },
-  { name: 'Aadya Sanrachana', logo: `images/aadya_sanrachana.png` },
-  { name: 'Aaryans Power', logo: `images/Aaryans Power.jpg` },
-  { name: 'Axon Hospitals', logo: `images/Axon Hospitals.png` },
-  { name: 'Dhanvantri', logo: `images/dhanvantri.png` },
-  { name: 'Idit box', logo: `images/idit_box.jpg` },
-  { name: 'My Treasury', logo: `images/My Treasury.png` },
-  { name: 'Oma Foundation', logo: `images/oma_foundation.png` },
+  { name: 'AGC Sports', logo: `${BLOB_NEW}/AGC_sports.png` },
+  { name: 'Aadya Sanrachana', logo: `${BLOB_NEW}/aadya_sanrachana.png` },
+  { name: 'Aaryans Power', logo: `${BLOB_NEW}/Aaryans%20Power.jpg` },
+  { name: 'Axon Hospitals', logo: `${BLOB_NEW}/Axon%20Hospitals.png` },
+  { name: 'Dhanvantri', logo: `${BLOB_NEW}/dhanvantri.png` },
+  { name: 'Idit box', logo: `${BLOB_NEW}/idit_box.jpg` },
+  { name: 'My Treasury', logo: `${BLOB_NEW}/My%20Treasury.png` },
+  { name: 'Oma Foundation', logo: `${BLOB_NEW}/oma_foundation.png` },
   { name: 'News Uncut', logo: `${BLOB}/uncutlogo.jpg` },
   { name: 'Swarang TV', logo: `${BLOB}/SWARANGTvLogo.jpg` },
   { name: 'Aadya Aviations', logo: `${BLOB}/AADYAAVIATIONS.jpg` },
