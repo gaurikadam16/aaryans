@@ -189,7 +189,16 @@ export const sectorData = {
       "The business will incorporate cutting-edge technologies such as artificial intelligence (AI), GPS navigation, and automation systems to meet evolving industry needs.",
       "Our Commitment: To lead the drone manufacturing industry in India and globally with innovative, high-quality, and affordable drone solutions that enhance operational efficiency across industries.",
       "Value Through Innovation: We deliver value through continuous innovation, customer satisfaction, and environmental sustainability.",
-      "Looking Ahead: We aspire to become a global leader in drone manufacturing, recognised for cutting-edge technology, exceptional customer service, and sustainable practices, revolutionising industries such as agriculture, logistics, and surveillance to drive societal progress and economic development."
+      "Looking Ahead: We aspire to become a global leader in drone manufacturing, recognised for cutting-edge technology, exceptional customer service, and sustainable practices, revolutionising industries such as agriculture, logistics, and surveillance to drive societal progress and economic development.",
+
+      // ===== NEW INFO =====
+      "Aatmanirbharta (self-sufficiency) in defence is central to India's strategic autonomy and security preparedness. Developing indigenous technologies and strengthening domestic manufacturing are essential to meeting the country's evolving defence requirements.",
+      "Aaryans Group is engaged in the development and production of unmanned aerial vehicles and associated defence technologies. Its portfolio includes surveillance drones, interceptor drones, counter-drone systems and Vertical Take-Off and Landing (VTOL) aircraft.",
+      "The Group is also developing specialised propulsion systems, including multi-fuel engines designed for extended flight endurance and operational range. These systems have a targeted endurance of 6–7 hours and a range of several thousand kilometres.",
+      "Aaryans Group's defence portfolio also includes bullet-resistant jackets, with specialised all-weather thermal variants. Its defence-related manufacturing and production activities are based in Maharashtra and Noida.",
+      "Unmanned Aerial Systems: Surveillance drones · Interceptor drones · Counter-drone systems · VTOL aircraft · Long-endurance UAV platforms",
+      "Propulsion Systems: Multi-fuel engine development · Extended-endurance aerial propulsion",
+      "Personal Protection: Bullet-resistant jackets · All-weather thermal bullet-resistant jackets"
     ],
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Drone_1.mp4"
   },
@@ -578,7 +587,7 @@ export const sectorData = {
       }
     ]
   },
-  "solar-energy": {
+"solar-energy": {
     tag: "Power Generation",
     title: "SOLAR",
     subtitle: "ENERGY",
@@ -591,7 +600,14 @@ export const sectorData = {
       "The business focuses on the installation, maintenance, and operation of solar power systems, providing affordable and eco-friendly electricity to both commercial and residential clients.",
       "Our Commitment: To become a leading provider of sustainable solar energy solutions in India, reducing carbon footprints while delivering affordable and efficient renewable energy to all.",
       "Clean Energy Goals: We aim to help India achieve its renewable energy targets and promote cleaner alternatives to fossil fuels.",
-      "Looking Ahead: We aspire to build a clean energy future as a prominent player in India's solar industry, enhancing energy independence, reducing environmental impact, fostering economic growth, and empowering individuals and businesses to harness solar energy for the nation's energy sustainability."
+      "Looking Ahead: We aspire to build a clean energy future as a prominent player in India's solar industry, enhancing energy independence, reducing environmental impact, fostering economic growth, and empowering individuals and businesses to harness solar energy for the nation's energy sustainability.",
+
+      // ===== NEW INFO =====
+      "Solar energy is central to the transition towards a more sustainable and secure energy future. Building domestic manufacturing capacity and adopting advanced technologies are essential to strengthening India's renewable energy ecosystem.",
+      "Aaryans Group has established a solar module manufacturing facility in Maharashtra, with a production capacity of 1.4 GW. The facility employs TOPCon technology and is designed to meet the growing demand for efficient solar modules.",
+      "With a specified module efficiency of 23.5% (±0.75%), the facility reflects the Group's focus on manufacturing performance and technological advancement. Aaryans has also developed an indigenous panel-cleaning system to help maintain module performance under varying climatic and environmental conditions.",
+      "The facility has provision for capacity expansion in response to evolving market requirements.",
+      "Technology & Manufacturing: Solar module manufacturing · TOPCon cell technology · Module efficiency of 23.5% (±0.75%) · Indigenous panel-cleaning system · Provision for manufacturing capacity expansion"
     ],
     introImage: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/greenenergy.jpg",
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Solar_1.mp4",
@@ -1001,6 +1017,15 @@ export const sectorData = {
     subtitle: "INDUSTRY",
     description: "Pharmaceutical manufacturing specializing in life-saving drugs, vaccine development, and automated packaging systems following global FDA standards.",
     image: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/images/medicine-industry.jpg",
+
+    // ===== NEW INFO =====
+    introTitle: "Pharmaceuticals",
+    introPoints: [
+      "Aaryans Group operates a pharmaceutical manufacturing facility at Plot 63 A & B, Honaga Industrial Area, Belagavi, Karnataka. Equipped with modern machinery and manufacturing infrastructure, the facility produces a range of injectable formulations for the healthcare sector.",
+      "Our Product Portfolio: Liquid injections · Dry powder injections · Pre-filled injections · Lyophilised injections",
+      "Manufacturing operations follow current Good Manufacturing Practices (cGMP) and applicable regulatory standards. The Group holds approvals from relevant drug regulatory authorities in India and overseas."
+    ],
+
     video: "https://zxvv4tusqcw9wo0o.public.blob.vercel-storage.com/assets/videos/Medicine_1.mp4"
   },
   "specialist-cancer-hospital": {

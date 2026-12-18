@@ -44,10 +44,18 @@ const SUB_ITEMS = {
   'Service Sector': ['Aadya Sanrachna (Business Analysis)', 'Air Cab Services', 'Aviation Sector', 'Cruise Shipping And Program Business', 'Food And Beverage', 'Hospitality', 'Hovercraft Services', 'Import And Export Services', 'Marketing And Advertising Services', 'Shipping Business', 'Sea And River Aviation'],
   'Media & Entertainment': ['Aatharv Events', 'Agc Sports', 'Sumukh Production ( Marathi Film Production House)', 'Vishwavinayak Production (Film Production House)', 'News Uncut (Marathi News Channel)', 'OTT Apps: “Idiot box” And “Saltpix”', 'Praja Jagruti (Marathi Newspaper)', 'Sumukh Chitra (Theatre Company)', 'Swarang Infotainment Channel'],
   "Publication's": ['Chitran Magazine (Education In Arts And Drawing)', 'Onecut (Entertainment Magazine)', 'Masters Stroke (Business Magazine)', 'Swaroop Creation (Book Publishing And Printing House)'],
-  'Cutting-Edge Tech': ['Artificial Intelligence', 'Aeronautical And Astronautical Engineering', 'Financial Services', 'Organic Semiconductor', 'Integrated Device Manufacturer', 'Indian Search Engine', 'Information Technology Services And Business', 'Optical Semiconductor Manufacturing', 'Robotics', 'Shunya Awkasa - Space Debris Management', 'Semiconductor Fab', 'Space Services', 'Wave Energy Generation'],
-  // New sectors used by the current Strategic Sectors section
-  'Hydrogen Economy': ['Hydrogen Fuel (Green Hydrogen)', 'Electrolyzers For Hydrogen Fuel', 'Hydrogen Systems'],
-  'Aerospace': ['Aeronautical And Astronautical Engineering', 'Space Vehicles', 'Space Services', 'Space Tourism', 'Shunya Awkasa - Space Debris Management', 'Drone Mfg', 'Aviation Sector']
+  'Cutting-Edge Tech': ['Artificial Intelligence', 'Aeronautical And Astronautical Engineering', 'Financial Services', 'Organic Semiconductor', 'Integrated Device Manufacturer', 'Indian Search Engine', 'Information Technology Services And Business', 'Optical Semiconductor Manufacturing', 'Robotics', 'Shunya Awkasa - Space Debris Management', 'Semiconductor Fab', 'Space Services', 'Wave Energy Generation']
+};
+
+// Popup items for the CURRENT Strategic Sectors section.
+// An item can be a plain string (link = /project/<slug of the name>)
+// or { label, slug } when the shown name differs from the existing page.
+const SECTOR_SUB_ITEMS = {
+  'Agriculture Sector': ['Hydroponic Farming', 'Organic Farming', 'Seeds & Fertilisers', 'Sugar Production', 'Jaggery Production'],
+  'Power Generation': ['Solar Energy'],
+  'Healthcare Sector': [{ label: 'Pharmaceuticals', slug: 'medicine-industry' }],
+  'Hydrogen Economy': ['Mukti Vehicle', 'Bhakti Vehicle','Soham Plant'],
+  'Defence Technologies': ['Drone Mfg']
 };
 
 const HERO_SLIDES = [
@@ -103,8 +111,7 @@ const STRATEGIC_SECTORS = [
   { title: 'Power Generation', img: `${BLOB}/powerr.jpg` },
   { title: 'Healthcare Sector', img: `${BLOB}/health.jpg` },
   { title: 'Hydrogen Economy', img: `${BLOB}/hydrogen.jpg` },
-  // TODO: replace with a dedicated aerospace image when available
-  { title: 'Aerospace', img: `${BLOB}/drone.jpg` }
+  { title: 'Defence Technologies', img: `${BLOB}/drone.jpg` }
 ];
 
 const UNIQUENESS = [
@@ -294,7 +301,16 @@ const Home = () => {
     []
   );
 
-  const handleOpenModal = (title) => setModalData({ title, links: SUB_ITEMS[title] || [] });
+  // Current sectors use SECTOR_SUB_ITEMS; SUB_ITEMS is kept for the old (commented) section
+  const handleOpenModal = (title) => {
+    const raw = SECTOR_SUB_ITEMS[title] || SUB_ITEMS[title] || [];
+    const links = raw.map((item) =>
+      typeof item === 'string'
+        ? { label: item, slug: createSlug(item) }
+        : { label: item.label, slug: item.slug || createSlug(item.label) }
+    );
+    setModalData({ title, links });
+  };
 
   // Preload every hero + industry image so slide / hover changes never flash
   useEffect(() => {
@@ -760,14 +776,14 @@ const Home = () => {
               <h3 className="ag-popup-title">{modalData.title}</h3>
               <div className="ag-popup-list">
                 {modalData.links.length > 0 ? (
-                  modalData.links.map((linkName) => (
+                  modalData.links.map((link) => (
                     <Link
-                      key={linkName}
-                      to={`/project/${createSlug(linkName)}`}
+                      key={link.label}
+                      to={`/project/${link.slug}`}
                       className="ag-popup-link"
                       onClick={() => setModalData(null)}
                     >
-                      {linkName} <span className="ag-popup-arrow">→</span>
+                      {link.label} <span className="ag-popup-arrow">→</span>
                     </Link>
                   ))
                 ) : (
