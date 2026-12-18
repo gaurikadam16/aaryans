@@ -58,7 +58,7 @@ const ContactForm = () => {
           <div className="info-item">
             <span>📍</span>
             <div>
-              <strong>Head Office</strong><br />
+              
               Nanded City, Pune, Maharashtra, India
             </div>
           </div>
@@ -66,7 +66,7 @@ const ContactForm = () => {
           <div className="info-item">
             <span>✉️</span>
             <div>
-              <strong>Email Us</strong><br />
+             
               contact@aaryansgroup.org
             </div>
           </div>
