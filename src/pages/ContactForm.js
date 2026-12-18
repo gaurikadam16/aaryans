@@ -1,56 +1,45 @@
 import React, { useEffect, useRef } from 'react';
 import './ContactForm.css';
 
-const HUBSPOT_SCRIPT_SRC = 'https://js.hsforms.net/forms/v2.js';
-
-const HubspotFormInit = ({ portalId, formId, region }) => {
-  const containerRef = useRef(null);
+/*
+ * New HubSpot embed (forms/embed + hs-form-frame).
+ * The script scans the page for `.hs-form-frame` divs when it loads.
+ * In a React app the div may mount after the script has already run,
+ * so we (re)insert the script every time this component mounts.
+ */
+const HubspotFormFrame = ({ portalId, formId, region }) => {
+  const frameRef = useRef(null);
 
   useEffect(() => {
-    let cancelled = false;
-    const container = containerRef.current;
+    const scriptSrc = `https://js-${region}.hsforms.net/forms/embed/${portalId}.js`;
+    const frame = frameRef.current;
 
-    const createForm = () => {
-      if (cancelled || !window.hbspt || !container) return;
-      // Always start from an empty container so only ONE form can exist
-      container.innerHTML = '';
-      window.hbspt.forms.create({
-        region: region,
-        portalId: portalId,
-        formId: formId,
-        target: '#hubspot-contact-form-container',
-      });
-    };
+    // Remove any old copy of the script so it scans the page again
+    document
+      .querySelectorAll(`script[src="${scriptSrc}"]`)
+      .forEach((s) => s.parentNode.removeChild(s));
 
-    if (window.hbspt) {
-      // HubSpot script already loaded earlier
-      createForm();
-    } else {
-      // Re-use the script tag if it was already added (prevents loading it twice)
-      let script = document.querySelector(`script[src="${HUBSPOT_SCRIPT_SRC}"]`);
-      if (!script) {
-        script = document.createElement('script');
-        script.src = HUBSPOT_SCRIPT_SRC;
-        script.async = true;
-        script.defer = true;
-        document.body.appendChild(script);
-      }
-      script.addEventListener('load', createForm);
-
-      return () => {
-        cancelled = true;
-        script.removeEventListener('load', createForm);
-        if (container) container.innerHTML = '';
-      };
-    }
+    const script = document.createElement('script');
+    script.src = scriptSrc;
+    script.defer = true;
+    document.body.appendChild(script);
 
     return () => {
-      cancelled = true;
-      if (container) container.innerHTML = '';
+      if (script.parentNode) script.parentNode.removeChild(script);
+      // Clear the rendered form so only ONE form exists if the page is revisited
+      if (frame) frame.innerHTML = '';
     };
   }, [portalId, formId, region]);
 
-  return <div id="hubspot-contact-form-container" ref={containerRef}></div>;
+  return (
+    <div
+      ref={frameRef}
+      className="hs-form-frame"
+      data-region={region}
+      data-form-id={formId}
+      data-portal-id={portalId}
+    ></div>
+  );
 };
 
 const ContactForm = () => {
@@ -65,19 +54,19 @@ const ContactForm = () => {
         <div className="contact-info-panel">
           <h3>Connect with Aaryans Group</h3>
           <p>Join us in driving innovation and building success across global industries.</p>
-          
+
           <div className="info-item">
-            <span>📍</span> 
+            <span>📍</span>
             <div>
-              <strong>Head Office</strong><br/>
+              <strong>Head Office</strong><br />
               Nanded City, Pune, Maharashtra, India
             </div>
           </div>
-          
+
           <div className="info-item">
-            <span>✉️</span> 
+            <span>✉️</span>
             <div>
-              <strong>Email Us</strong><br/>
+              <strong>Email Us</strong><br />
               contact@aaryansgroup.org
             </div>
           </div>
@@ -87,11 +76,11 @@ const ContactForm = () => {
         <div className="contact-form-panel">
           <h2 className="panel-title">Global Inquiry</h2>
           <div className="form-scroll-area">
-             <HubspotFormInit 
-                region="na2" 
-                portalId="246152593" 
-                formId="f4be5507-cf44-48d4-9604-420cda054a29" 
-             />
+            <HubspotFormFrame
+              region="na2"
+              portalId="248359790"
+              formId="36acf96c-a411-4986-9b5e-95572238d4ce"
+            />
           </div>
         </div>
       </div>
